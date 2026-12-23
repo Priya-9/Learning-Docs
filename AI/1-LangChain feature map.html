@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LangChain feature map</title>
+<meta name="claude:search" content="A multi-page reference that lays out LangChain, LangGraph, LangSmith and vector database features as a metro map. Each feature is a station with what it does, a real-world use, an idea for a study-assistant agent and often a short code sample. A left sidebar indexes every page, with search and filters for features not yet used or already used in the projects. Also called a cheat sheet, field guide or feature catalogue.">
+<style>/* Fonts from Google Fonts, SIL Open Font License */
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<style>
+/* VOICE everyday learning reference: plain, specific, dense but calm
+   IDEA a metro map: LangChain, LangGraph, vector DB and LangSmith are lines, each page is a stop, each feature a station on that line
+   PICTURE the network map on the start page with all lines meeting at a Study Buddy interchange; every page runs its line down the left of its stations
+   COLOUR white ground, soft slate ink; muted line colours: blue #5b8def, red #e06a62, green #3aa776, amber #e3b04b; header bands are pale tints of the line colour; night #11151b
+   TYPE Figtree 800 for titles and station names, Figtree 400/600 for text, system mono for code
+   LAYOUT index drawn as the line diagram in a left sidebar; pale band in the line's tint, then stations in two columns; under 900px the index becomes a drawer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151b);--ink:light-dark(#222a35,#e4e8ee);--mute:light-dark(#647083,#98a2b1);--rule:light-dark(#e6e9ee,#262c36);--panel:light-dark(#f5f7fa,#181d25);--lc:light-dark(#5b8def,#7ea4f3);--lg:light-dark(#e06a62,#ec8b84);--vec:light-dark(#3aa776,#5cc394);--ls:light-dark(#e3b04b,#ecc36b);--ix:light-dark(#4a5566,#aab3c0);--gx:max(4vw,16px);--mono:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lc);outline-offset:2px}
+.hd :focus-visible{outline-color:currentColor}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.app{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:22px 18px 48px;border-right:1px solid var(--rule);background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none;margin-bottom:14px}
+.srch input{width:100%;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:8px;padding:9px 12px;min-height:44px}
+.srch input:focus{border-color:var(--ink);outline:none}
+.found{display:none;width:100%;margin-top:6px;font:600 14px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:0;border-radius:8px;min-height:40px;cursor:pointer;text-align:left;padding:0 12px}
+.found.on{display:block}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--ink);margin:0;flex:none}
+.home{display:flex;align-items:center;gap:12px;min-height:40px;margin-top:6px;font-weight:700;font-size:15px;text-decoration:none}
+.home i{width:22px;height:14px;border-radius:7px;border:3px solid var(--ix);flex:none}
+.home[aria-current] {font-weight:800}
+.home[aria-current] i{background:var(--ix)}
+.ln{margin-top:16px}
+.lh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;text-decoration:none;min-height:32px}
+.lh s{width:22px;height:5px;border-radius:3px;background:var(--c)}
+.ln ol{list-style:none;margin:2px 0 0;padding:0;position:relative}
+.ln ol::before{content:"";position:absolute;left:9px;top:18px;bottom:18px;width:4px;border-radius:2px;background:var(--c)}
+.ln li a{display:flex;align-items:center;gap:12px;min-height:40px;padding:3px 6px 3px 0;text-decoration:none;font-size:15px;font-weight:600;line-height:1.25;border-radius:6px}
+.ln li a i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3.5px solid var(--c);position:relative;z-index:1}
+.ln li a b{margin-left:auto;font-weight:400;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ln li a:hover span{text-decoration:underline;text-underline-offset:3px}
+.ln li a[aria-current]{font-weight:800}
+.ln li a[aria-current] i{background:var(--c);box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--c)}
+main{container-type:inline-size}
+.topbar{display:none}
+.scrim{display:none}
+.hd{background:color-mix(in srgb,var(--c) 11%,var(--bg));color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--c) 22%,var(--bg));padding:clamp(28px,4vw,52px) var(--gx) clamp(24px,3vw,34px)}
+.tt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.hd h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
+.badge{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:2px 12px;border-radius:999px;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--bg));font-weight:700;font-size:15px;white-space:nowrap}
+.badge::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.lead{font-size:17px;max-width:70ch;margin:14px 0 0}
+.meta{font-size:14px;font-weight:600;margin:8px 0 0;opacity:.85}
+.hd code{background:color-mix(in srgb,currentColor 14%,transparent)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jump button{font:600 14px Figtree,system-ui,sans-serif;color:inherit;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 35%,var(--bg));border-radius:999px;padding:5px 12px;min-height:36px;cursor:pointer}
+.jump button:hover{border-color:var(--c)}
+.body{padding:6px var(--gx) 56px}
+.wrap{max-width:1240px}
+.stops{position:relative}
+.stops::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--c)}
+.st{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:22px}
+.dot{width:22px;height:22px;margin:26px 0 0 5px;border-radius:50%;background:var(--bg);border:4px solid var(--c);position:relative;z-index:1}
+.st.lit .dot{animation:lit 1.4s ease-out}
+@keyframes lit{0%,40%{background:var(--c);transform:scale(1.25)}100%{background:var(--bg);transform:none}}
+.in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 36px;padding:22px 0 26px;border-top:1px solid var(--rule)}
+.stops>.st:first-child .in{border-top:0}
+.in h3{font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.in p{margin:0 0 10px;max-width:68ch}
+.api{color:var(--mute);font-size:15px}
+.api code{background:none;padding:0;font-size:14px}
+.use h4{font-size:14px;font-weight:800;margin:0 0 2px}
+.sb{background:var(--panel);border-radius:10px;padding:12px 14px;margin-top:12px}
+.sb p{margin:0}
+.chip{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap;letter-spacing:0}
+.chip.u{background:var(--panel)}
+.chip.n{background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.code{position:relative;margin-top:6px}
+.code pre{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:38px 14px 12px;overflow-x:auto;font:13.5px/1.55 var(--mono)}
+.code pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal;white-space:pre}
+.cp{position:absolute;top:5px;right:5px;z-index:1;font:600 13px Figtree,system-ui,sans-serif;min-height:30px;padding:3px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.cp:hover{border-color:var(--ink)}
+.grp{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:22px;align-items:center;padding:30px 0 4px}
+.grp .sq{width:32px;height:18px;border-radius:9px;background:var(--bg);border:3.5px solid var(--ix);position:relative;z-index:1}
+.grp h2{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:0}
+.grp p{margin:0;color:var(--mute);font-size:15px}
+.empty{padding:28px 0 0 54px;color:var(--mute)}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1.5px solid var(--rule);border-radius:10px;text-decoration:none;min-height:64px}
+.pager a:hover{border-color:var(--ink)}
+.pager small{font-size:14px;color:var(--mute)}
+.pager strong{font-size:17px;display:flex;align-items:center;gap:8px}
+.pager i{width:16px;height:16px;border-radius:50%;border:3px solid var(--c);flex:none}
+.pager .nx{grid-column:2;align-items:flex-end;text-align:right}
+.uses{display:grid;gap:8px;margin-top:4px}
+.ref,.win{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:44px;padding:8px 12px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.ref:hover,.win:hover{border-color:var(--ink)}
+.ref i,.win i{width:16px;height:16px;border-radius:50%;border:3px solid var(--c);flex:none}
+.ref small{margin-left:auto;font-weight:400;font-size:14px;color:var(--mute);text-align:right}
+.size{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--rule);white-space:nowrap}
+.unhide{font:600 14px Figtree,system-ui,sans-serif;margin-left:6px;min-height:32px;padding:3px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.unhide:hover{border-color:var(--ink)}
+.hits{display:grid;gap:10px;padding-top:22px}
+.hit{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;padding:14px 16px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.hit:hover{border-color:var(--ink)}
+.hit i{flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;border:3.5px solid var(--c)}
+.hit span{display:flex;flex-direction:column;gap:2px}
+.hit strong{font-size:17px}
+.hit small{font-size:14px;color:var(--mute)}
+.hit em{font-style:normal}
+.front .hd{background:var(--bg);color:var(--ink);padding-bottom:28px;border-bottom:1px solid var(--rule)}
+.fig{position:relative;margin-top:22px}
+#map{display:block;width:100%;overflow:visible}
+#map text{font:600 14px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+#map text.lnm{font-weight:800;font-size:15px}
+.stn .sd{fill:var(--bg);stroke-width:3.5}
+.stn.ix .sd{stroke-width:4}
+.stn:hover .sd,.stn:focus-visible .sd{fill:var(--ink)}
+.stn:focus{outline:none}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:14px 24px;margin-top:20px}
+.legend a{display:block;text-decoration:none;padding-top:10px;border-top:4px solid var(--c)}
+.legend a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.legend strong{font-size:17px}
+.legend span{display:block;font-size:14px;color:var(--mute)}
+.sec{margin-top:34px}
+.sec>h2{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+.sec>p{margin:0 0 10px;color:var(--mute);max-width:70ch}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:10px;margin-top:12px}
+.note{font-size:14px;color:var(--mute);margin-top:34px}
+@container (max-width:740px){.in{grid-template-columns:minmax(0,1fr)}.pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:1}}
+@media(max-width:899px){
+.app{grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;left:0;top:0;bottom:0;width:min(320px,86vw);height:auto;z-index:30;transform:translateX(-102%);transition:transform .2s ease;visibility:hidden}
+aside.open{transform:none;visibility:visible}
+.scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+.topbar{display:flex;position:sticky;top:0;z-index:10;align-items:center;gap:12px;padding:6px var(--gx);background:var(--bg);border-bottom:1px solid var(--rule);min-height:56px}
+.topbar button{display:inline-flex;align-items:center;gap:8px;font:700 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+#crumb{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){aside{transition:none}.st.lit .dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side" aria-label="Index">
+  <a class="brand" href="#start"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 4H15L22 11H27" stroke="#5b8def" stroke-width="4" fill="none"/><path d="M3 11H27" stroke="#e06a62" stroke-width="4"/><path d="M3 18H15L22 11" stroke="#3aa776" stroke-width="4" fill="none"/><circle cx="25" cy="11" r="4" fill="currentColor"/></svg>Feature map</a>
+  <label class="srch" for="q"><input id="q" type="search" placeholder="Search features" autocomplete="off" aria-label="Search features"></label>
+  <button type="button" class="found" id="found" aria-live="polite"></button>
+  <label class="tog" for="newonly"><input id="newonly" type="checkbox"> Only stations new to me</label>
+  <label class="tog" for="usedonly"><input id="usedonly" type="checkbox"> Only stations used in my projects</label>
+  <nav id="nav" aria-label="Pages"></nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main id="main">
+  <div class="topbar"><button id="menu" type="button" aria-controls="side" aria-expanded="false"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2H17M1 7H17M1 12H17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Index</button><span id="crumb">Network map</span></div>
+  <div id="view"><p class="empty">Loading the map…</p></div>
+</main>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/«(.+?)»/g,'<code>$1</code>');
+const strip=s=>String(s).replace(/[«»]/g,'');
+const LINES={lc:{n:'LangChain',c:'var(--lc)',on:'#ffffff'},lg:{n:'LangGraph',c:'var(--lg)',on:'#ffffff'},vec:{n:'Vector DB',c:'var(--vec)',on:'#ffffff'},ls:{n:'LangSmith',c:'var(--ls)',on:'#111418'},ix:{n:'Study Buddy',c:'var(--ix)',on:'var(--bg)'}};
+const F=(n,api,w,r,b,u,c)=>({n,api,w,r,b,u,c});
+const G=g=>({g});
+
+const PAGES=[
+{id:'lc-models',l:'lc',t:'Chat models',m:'Models',lead:`One interface over every provider. Whatever model sits behind it, you call it the same four ways and wrap it in the same limits, retries and caches.`,f:[
+F(`init_chat_model`,`init_chat_model("anthropic:claude-haiku-5-5")`,`Builds any provider's chat model from one «provider:model» string, so changing model is a config change, not a code change.`,`A team A/B tests two providers on live traffic by flipping an environment variable, with no redeploy.`,`Already behind «LANGSTEPS_MODEL». Add a «/model» chat command that rebuilds the agent with Sonnet for hard topics.`,`p1–p6`),
+F(`Configurable model`,`init_chat_model(configurable_fields=("model",))`,`One model object whose model name (or temperature, max tokens) is chosen per call through «config», instead of building a new object.`,`A SaaS app serves premium users a larger model from the same endpoint by passing the plan in config.`,`Pick the model per thread: a revision thread on Haiku, an exam-prep thread on Sonnet.`,``,`llm = init_chat_model(configurable_fields=("model",))
+llm.invoke("Explain consumer groups",
+           config={"configurable": {"model": "anthropic:claude-sonnet-5-5"}})`),
+F(`invoke, stream, batch, async`,`.invoke()  .stream()  .batch()  .ainvoke()`,`Every model, chain and agent can be called these four ways. «batch» runs many inputs in parallel, capped by «max_concurrency».`,`A newsroom tags 5,000 archive articles overnight with one «batch» call, ten at a time.`,`Summarise every note file in one «batch» call instead of a loop.`,`p1`,`summaries = summary_chain.batch(notes, config={"max_concurrency": 4})`),
+F(`Token usage`,`msg.usage_metadata`,`Each AIMessage reports input, output and cached tokens, so you can count cost per call, per user or per feature.`,`An internal AI platform bills each department monthly from the token counts on every call.`,`Show the running token count of a study session, and how much the summarizer saved.`,`p1`),
+F(`Model profile`,`llm.profile`,`A dictionary of what the model supports, such as context window, output limit, tool calling, structured output and image input. Code can check it before relying on a feature.`,`A bring-your-own-model product hides the image upload button when the chosen model can't read images.`,`Check the profile before sending a photo of your notes, and fall back to text if the model can't read images.`,``),
+F(`Rate limiter`,`InMemoryRateLimiter(requests_per_second=0.5)`,`Spaces out requests on the client so a burst never hits the provider's rate limit. Pass it to any chat model as «rate_limiter=».`,`A nightly job on a low-tier API key stays under its quota instead of failing half-way with 429 errors.`,`Keep evaluation runs on the free Groq tier from being throttled.`,``,`from langchain_core.rate_limiters import InMemoryRateLimiter
+limiter = InMemoryRateLimiter(requests_per_second=0.5, max_bucket_size=5)
+llm = init_chat_model("anthropic:claude-haiku-5-5", rate_limiter=limiter)`),
+F(`Retries and fallbacks`,`llm.with_retry(stop_after_attempt=3)  llm.with_fallbacks([backup])`,`«with_retry» retries failed calls with backoff; «with_fallbacks» tries another model when the first one errors. Agents have the same ideas as middleware.`,`A customer chat stays up during a provider outage by falling back to a second provider.`,`Fall back from Claude to a Groq model when the API is overloaded or credits run out.`,``,`llm = primary.with_retry(stop_after_attempt=3).with_fallbacks([backup])`),
+F(`Response cache`,`set_llm_cache(InMemoryCache())`,`Stores answers by exact prompt; the same prompt again returns the stored answer with no API call. Disk-backed caches (SQLite, Redis) live in integration packages.`,`A CI suite replays the same prompts on every push without paying for them each time.`,`Re-running «evaluate_tools» while you change unrelated code costs nothing after the first run.`,``,`from langchain_core.globals import set_llm_cache
+from langchain_core.caches import InMemoryCache
+set_llm_cache(InMemoryCache())`),
+F(`Images and files as input`,`{"type": "image", "base64": ..., "mime_type": "image/png"}`,`Messages can hold image, PDF and audio blocks next to text, for models that accept them.`,`An insurance app reads photos of car damage and fills in a claim form.`,`Photograph a textbook page or a whiteboard and ask for five flashcards from it.`,``,`HumanMessage(content=[
+    {"type": "text", "text": "Make 3 flashcards from this page"},
+    {"type": "image", "base64": page_b64, "mime_type": "image/jpeg"},
+])`),
+F(`Reasoning output`,`msg.content_blocks  # blocks with type "reasoning"`,`Models that think before answering return their reasoning as separate content blocks, which you can show, hide or log. Turn it on with the provider's thinking setting.`,`A maths tutoring app shows the worked reasoning only when the student taps "show steps".`,`An "explain step by step" mode for tricky calculations, with the reasoning folded away by default.`,``),
+F(`Server-side tools`,`llm.bind_tools([provider_tool_spec])`,`Tools the provider runs for you, such as web search, web fetch and code execution. Results come back as «server_tool_call» and «server_tool_result» blocks.`,`A research assistant gets fresh web results with citations without the team running a search API.`,`When «search_notes» finds nothing, let Claude search the web and mark the answer as not from your notes.`,``)
+]},
+{id:'lc-prompts',l:'lc',t:'Messages and prompts',m:'Prompts',lead:`A conversation is a list of typed messages. Templates fill that list from your variables; message utilities keep it short and clean.`,f:[
+F(`Message types`,`SystemMessage  HumanMessage  AIMessage  ToolMessage`,`AIMessage carries «tool_calls»; ToolMessage carries each tool's result back, matched by «tool_call_id».`,`A support platform stores each chat as its message list, so any conversation can be audited or replayed.`,`Read a ToolMessage's «status» to spot failed tool calls in the chat.`,`p1 p3`),
+F(`Standard content blocks`,`msg.content_blocks`,`One provider-neutral view of what a message holds: text, reasoning, images, citations, tool calls. Code reads the same shape whichever model wrote it.`,`An app running on two providers renders citations the same way whichever model answered.`,`Turn citation blocks into clickable source chips under each answer.`,``),
+F(`Prompt templates`,`ChatPromptTemplate.from_messages([...])`,`Messages with «{variables}» filled at call time. A template is a Runnable, so it pipes straight into a model.`,`A marketing team keeps one template per product line and fills in product, audience and tone.`,`Separate templates for "explain", "quiz me" and "summarise this note".`,`p1 p2 p4 p5`),
+F(`MessagesPlaceholder`,`MessagesPlaceholder("history")`,`A slot in a template where a whole list of messages goes, usually the chat history.`,`A chain-based FAQ bot slots the last few turns between its system prompt and the new question.`,`A quiz chain that sees the last six turns, so "the second one" makes sense.`,``,`ChatPromptTemplate.from_messages([
+    ("system", "You quiz me on {topic}."),
+    MessagesPlaceholder("history"),
+    ("human", "{answer}"),
+])`),
+F(`Few-shot examples`,`FewShotChatMessagePromptTemplate(examples=..., example_prompt=...)`,`Worked input-to-output examples in the prompt teach format and tone better than instructions alone.`,`A legal team gets clauses labelled their way by showing five labelled examples.`,`Show three model flashcards so every saved card is short, single-fact and in the same style.`,``),
+F(`Example selectors`,`SemanticSimilarityExampleSelector.from_examples(...)`,`Picks the examples most similar to the current input from a vector store, instead of always the same ones.`,`A text-to-SQL assistant shows the model the three past questions most like the new one, with their SQL.`,`Pick example cards from the same topic as the note being carded.`,``),
+F(`trim_messages`,`trim_messages(msgs, max_tokens=2000, strategy="last", ...)`,`Cuts history to a token budget, keeping the system message and starting on a human turn. Free and instant, unlike summarising.`,`A long-running chat stays under the context limit without paying for a summary call.`,`A cheaper option than «SummarizationMiddleware» for short sessions; compare the two on token use.`,``,`from langchain_core.messages.utils import count_tokens_approximately
+trim_messages(messages, max_tokens=2000, strategy="last", start_on="human",
+              include_system=True, token_counter=count_tokens_approximately)`),
+F(`filter_messages and merge_message_runs`,`filter_messages(msgs, include_types=["human", "ai"])`,`Keep only some message types, names or ids; merge back-to-back messages of the same role, which some providers reject.`,`In a multi-agent app the writer agent sees only the researcher's final answer, not its tool noise.`,`Build an end-of-day "what did I study" summary from only your own questions.`,``),
+F(`RemoveMessage`,`RemoveMessage(id=msg.id)`,`Return it from a node or hook to delete a message from saved state by id; «REMOVE_ALL_MESSAGES» clears the list.`,`A "forget that" command deletes a message containing personal data from stored history.`,`A «/forget» command that drops the last exchange from the thread.`,``),
+F(`Prompt hub`,`Client().pull_prompt("study-buddy:prod")`,`Prompts stored and versioned in LangSmith, edited in the playground and pulled by name and tag at run time.`,`A product manager improves a prompt in the UI and ships it by moving the «prod» tag, with no deploy.`,`Move «SYSTEM_PROMPT» to the hub and try versions against your tool-choice dataset.`,``)
+]},
+{id:'lc-structured',l:'lc',t:'Structured output',m:'Structured',lead:`Make the model return a typed object instead of prose, so code can use the answer without parsing text.`,f:[
+F(`with_structured_output`,`llm.with_structured_output(Ticket)`,`Give a Pydantic model, TypedDict or JSON schema; get back a validated object.`,`An HR tool turns free-text CVs into records with name, years of experience and skills.`,`Return a «Flashcard(question, answer)» object instead of parsing strings.`,`p1 p2 p4 p5`),
+F(`Classification with Literal`,`label: Literal["kafka", "docker", "k8s"]`,`Restrict a field to fixed choices, so the model can only answer with one of your labels.`,`An inbox router sends each email to one of eight queues, never a made-up ninth.`,`Tag every question with its topic, then show which topics you ask about most.`,`p1 p4 p6`),
+F(`Extract a list`,`class Deck(BaseModel): cards: list[Flashcard]`,`Wrap the item type in a list field to pull many items out of one text in one call.`,`An accounts team pulls every line item out of supplier invoices.`,`"Make flashcards from kafka-delivery.md" returns ten cards in one call.`,``,`class Flashcard(BaseModel):
+    question: str
+    answer: str = Field(description="One or two sentences")
+
+class Deck(BaseModel):
+    cards: list[Flashcard]
+
+deck = llm.with_structured_output(Deck).invoke(note_text)`),
+F(`include_raw`,`with_structured_output(Deck, include_raw=True)`,`Returns the raw message, the parsed object and any parsing error, so a bad output is something you handle rather than an exception.`,`A data pipeline logs malformed outputs to a review table instead of dropping the record.`,`When a card fails to parse, show the raw text and offer a retry.`,``),
+F(`Choosing the method`,`with_structured_output(..., method="json_schema")`,`Pick how structure is enforced: «function_calling» (a forced tool call) or «json_schema» (the provider's native schema mode). Your installed ChatAnthropic supports both.`,`A compliance team uses native schema mode where outputs must match the schema exactly.`,`Run your tests with each method and compare parse failures on Haiku.`,``),
+F(`Agent response_format`,`create_agent(..., response_format=Answer)`,`The agent uses tools as usual, then ends with a validated object in «result["structured_response"]».`,`A research agent ends every run with {summary, sources, confidence} that a dashboard can render.`,`Already in «structured_answer.py»; reuse it for a quiz that returns {question, choices, correct}.`,`p3`),
+F(`ToolStrategy and ProviderStrategy`,`response_format=ToolStrategy(Union[Card, Explanation])`,`Choose how the agent produces structure. ToolStrategy works with any tool-calling model, retries on validation errors and accepts a union of types; ProviderStrategy uses native schema mode.`,`A form-filling agent must always return a valid object, so it retries on validation errors instead of failing.`,`Let the agent return a Flashcard or an Explanation depending on what you asked.`,``)
+]},
+{id:'lc-runnables',l:'lc',t:'LCEL and Runnables',m:'Runnables',lead:`LCEL joins steps with «|» into a pipeline that can batch, stream, retry and be traced as one unit. Use it for fixed pipelines; use an agent when the model should choose the steps.`,f:[
+F(`The pipe`,`prompt | llm | StrOutputParser()`,`Joins steps into a RunnableSequence that can invoke, stream, batch and be traced as one unit.`,`A summariser service is three lines: template, model, parser.`,`A fixed "note to summary" chain that needs no agent loop.`,`p1 p2`),
+F(`RunnableParallel`,`RunnableParallel(summary=a, cards=b)`,`Runs several branches on the same input at the same time and returns a dict of results.`,`One product description becomes an SEO title, a social post and an FAQ in parallel.`,`From one note, make a summary, five flashcards and a quiz question at once.`,``,`study_pack = RunnableParallel(summary=summary_chain, cards=cards_chain, quiz=quiz_chain)
+study_pack.invoke({"note": text})`),
+F(`RunnablePassthrough.assign`,`RunnablePassthrough.assign(context=retriever)`,`Adds new keys to the input while keeping the old ones; the usual way to put retrieved context next to a question.`,`A two-step RAG chain carries the question through while adding documents beside it.`,`Already in your p2 RAG chain.`,`p2`),
+F(`RunnableLambda and @chain`,`RunnableLambda(clean)`,`Wraps any Python function so it can sit in a pipeline, with batch, stream and tracing for free.`,`A cleanup step strips email signatures before classification.`,`A step that removes Markdown noise from notes before carding.`,`p1`),
+F(`Routing`,`RunnableBranch((is_math, math_chain), default_chain)`,`Pick a sub-chain by condition. A plain function that returns a runnable also works and is often clearer.`,`A help widget sends billing questions to one chain and technical ones to another.`,`Route "quiz me" and "explain" to different chains without an agent deciding.`,``),
+F(`Configurable alternatives`,`prompt.configurable_alternatives(ConfigurableField(id="style"), ...)`,`Swap whole components (prompts, models, retrievers) at call time by a config key.`,`A team A/B tests two prompts in production, choosing per request.`,`"Explain like I'm new" versus "exam level" prompts on the same chain.`,``,`prompt = simple.configurable_alternatives(
+    ConfigurableField(id="style"), default_key="simple", exam=exam_prompt)
+chain = prompt | llm
+chain.invoke({"q": q}, config={"configurable": {"style": "exam"}})`),
+F(`with_config, tags and metadata`,`chain.with_config(run_name="rag", tags=["v2"])`,`Names and labels runs so they are easy to find and filter in LangSmith.`,`Traces tagged with customer tier let a team compare quality for free and paid users.`,`Tag runs with mode and topic, then filter traces by "quiz".`,`p2`),
+F(`astream_events`,`chain.astream_events(inputs, version="v2")`,`Streams every inner event of a run: model tokens, tool starts and ends, retriever results.`,`A chat UI shows "Searching documents…" while retrieval runs, then streams the answer.`,`Show "searching notes…" in the chat while «search_notes» runs.`,``),
+F(`Listeners and callbacks`,`chain.with_listeners(on_start=..., on_end=...)`,`Run your own code when a step starts, ends or fails: logging, metrics, alerts.`,`Every model call's latency goes to the team's metrics system.`,`Append each question and the tools used to a CSV for a weekly study report.`,``)
+]},
+{id:'lc-tools',l:'lc',t:'Tools',m:'Tools',lead:`A tool is a function plus a description the model reads. These are the ways to shape what goes in, what comes back and where tools come from.`,f:[
+F(`@tool`,`@tool def search_notes(query: str) -> str`,`A function becomes a tool. The model sees only its name, docstring and argument schema, so the docstring is written for the model.`,`A bank's assistant exposes «get_balance» and «list_transactions» to the model.`,`Your four tools. Next: «list_flashcards» from your TODO list.`,`p3 p6`),
+F(`Argument schemas`,`@tool(args_schema=QuizArgs)`,`A Pydantic model gives each argument a description, limits and allowed values, which the model sees and the tool enforces.`,`A booking tool only accepts durations between 15 and 120 minutes.`,`A «make_quiz» tool where topic must be one of your notes and n is 1 to 10.`,``,`class QuizArgs(BaseModel):
+    topic: Literal["kafka", "docker", "kubernetes", "go"]
+    n: int = Field(default=5, ge=1, le=10, description="How many questions")
+
+@tool(args_schema=QuizArgs)
+def make_quiz(topic: str, n: int = 5) -> str:
+    """Make n quiz questions on one topic from my notes."""`),
+F(`ToolRuntime`,`def my_tool(..., runtime: ToolRuntime)`,`A hidden parameter that gives the tool the agent's state, runtime context, store, stream writer and tool call id. The model never sees it.`,`A tool reads the signed-in user's id from context instead of trusting an id the model wrote.`,`Your TODO: read «runtime.context.user_id» and keep one deck per user.`,`p6`),
+F(`InjectedToolArg`,`deck: Annotated[str, InjectedToolArg]`,`An argument your code fills in at call time and hides from the model's schema.`,`A multi-tenant app injects the tenant id into every database tool.`,`Inject the deck file path, so tests can point the tool at a temp file.`,``),
+F(`content_and_artifact`,`@tool(response_format="content_and_artifact")`,`The tool returns two things: short text for the model and a raw object for your code, kept on «ToolMessage.artifact».`,`A search tool sends a short summary to the model but keeps the full records for the UI.`,`«search_notes» returns excerpts for the model and the Document list for source chips.`,``,`@tool(response_format="content_and_artifact")
+def search_notes(query: str):
+    """Search my study notes."""
+    docs = retriever.invoke(query)
+    return format_docs(docs), docs   # ToolMessage.artifact == docs`),
+F(`return_direct`,`@tool(return_direct=True)`,`The tool's output becomes the final answer and the agent stops, saving one model call.`,`An order-status lookup shows the tool's result as it is.`,`End the turn right after «save_flashcard» says "Saved".`,``),
+F(`Tool errors`,`raise ToolException(...)  +  handle_tool_error = True`,`A ToolException becomes an error message the model can read and recover from. Any other exception stops the run.`,`A flight search reports "no flights on that date" so the model can suggest another day.`,`You found this in «failure_demo.py». ToolErrorMiddleware sets one rule for all tools.`,`p3 p6`),
+F(`Return a Command`,`return Command(update={...})`,`A tool can change the agent's state directly, not only return text. It must include a ToolMessage for its own call.`,`A sign-in tool stores the verified customer in state for every later step.`,`A «set_topic» tool that writes the current topic into state, so answers stay on topic.`,`p6`,`@tool
+def set_topic(topic: str, runtime: ToolRuntime) -> Command:
+    """Remember which topic I am revising."""
+    return Command(update={
+        "topic": topic,
+        "messages": [ToolMessage(f"Topic set to {topic}", tool_call_id=runtime.tool_call_id)],
+    })`),
+F(`Progress from inside a tool`,`runtime.stream_writer("Indexed 3 of 10 files")`,`Emit custom events while a tool runs; read them with «stream_mode="custom"».`,`An export tool reports page 3 of 10 while it works.`,`An «index_pdf» tool that reports each page as it goes.`,`p5`),
+F(`MCP tools`,`MultiServerMCPClient({...}).get_tools()`,`Loads tools from any Model Context Protocol server (files, GitHub, databases, note apps) as LangChain tools. Needs «langchain-mcp-adapters».`,`A company exposes its internal APIs once as an MCP server; every team's agent can then use them.`,`Your TODO: connect a notes-app MCP server so it searches your real notes.`,``,`from langchain_mcp_adapters.client import MultiServerMCPClient
+client = MultiServerMCPClient({"notes": {
+    "command": "python", "args": ["notes_server.py"], "transport": "stdio"}})
+tools = await client.get_tools()`),
+F(`Ready-made tools`,`pip install langchain-community langchain-tavily`,`Integrations for web search, Wikipedia, arXiv, SQL databases, Python execution, email and more.`,`A market-research agent mixes web search with a SQL toolkit over the sales database.`,`A Wikipedia or arXiv tool for topics your notes don't cover.`,``),
+F(`Tool choice`,`llm.bind_tools(tools, tool_choice="any")`,`Force a tool call, force one named tool, or let the model decide. Some providers also let you turn off parallel tool calls.`,`An extraction step must always call «record_fields», never answer in prose.`,`Force «search_notes» on the first turn of a quiz so questions come from your notes.`,``)
+]},
+{id:'lc-agents',l:'lc',t:'Agents',m:'Agents',lead:`«create_agent» is the model-and-tools loop, prebuilt on LangGraph. These options change what it remembers, who it serves, and which model, prompt and tools it uses on each call.`,f:[
+F(`create_agent`,`create_agent(model, tools, system_prompt=...)`,`The prebuilt loop: call the model, run the tools it asks for, repeat until it answers. Built on LangGraph, so it streams, pauses and checkpoints.`,`An IT helpdesk agent resets passwords, checks tickets and answers policy questions.`,`This is Study Buddy.`,`p3 p4 p6`),
+F(`Short-term memory`,`checkpointer=InMemorySaver()  +  thread_id`,`Saves the conversation per thread, so the next message continues it.`,`A shopping assistant remembers what you asked about earlier in the same chat.`,`You have it. Switch to SqliteSaver so threads survive a restart.`,`p3`),
+F(`Long-term memory`,`create_agent(..., store=InMemoryStore())`,`A store shared by all threads. Tools read and write it through «runtime.store».`,`An assistant remembers your dietary needs in every new chat.`,`Remember weak topics across sessions and open with "last time, consumer groups tripped you up".`,`p5`),
+F(`Runtime context`,`create_agent(..., context_schema=Ctx)`,`Per-run data that isn't part of the conversation, such as user id, plan or locale. Tools, prompts and middleware can all read it.`,`A multi-tenant agent passes the tenant id to every tool without the model seeing it.`,`Your TODO, step one: who is studying, and at what level.`,``,`@dataclass
+class Ctx:
+    user_id: str
+    level: str = "beginner"
+
+agent = create_agent(model, tools, context_schema=Ctx)
+agent.invoke({"messages": [...]}, context=Ctx(user_id="u-42", level="exam"))`),
+F(`Custom state`,`create_agent(..., state_schema=StudyState)`,`Extend AgentState with your own fields, which tools and middleware can read and update.`,`A shopping agent keeps the cart in state next to the messages.`,`Keep «topic» and «quiz_score» in state.`,``),
+F(`Dynamic system prompt`,`@dynamic_prompt`,`Build the system prompt for each model call from state or context.`,`A support agent's prompt includes the customer's plan and language.`,`Change how deep explanations go from the «level» in context.`,``,`@dynamic_prompt
+def prompt(request: ModelRequest) -> str:
+    level = request.runtime.context.level
+    return SYSTEM_PROMPT + f" Explain at {level} level."`),
+F(`Dynamic model`,`@wrap_model_call  +  request.override(model=...)`,`Choose the model for each call from state, such as how long the conversation is.`,`A chat product uses a small model for short chats and a larger one once a conversation gets long.`,`Move to Sonnet after ten messages or when the question says "compare".`,``,`@wrap_model_call
+def pick_model(request: ModelRequest, handler):
+    long_chat = len(request.messages) > 10
+    return handler(request.override(model=sonnet if long_chat else haiku))`),
+F(`Dynamic tools`,`request.override(tools=[...])`,`Filter which tools the model can see on each call.`,`Only an admin's session ever sees «delete_user».`,`Hide «save_flashcard» until a topic has actually been discussed.`,``),
+F(`Agent as a tool`,`@tool def ask_quizmaster(q): return quiz_agent.invoke(...)`,`Wrap one agent in a tool and give it to another. The inner agent keeps its own prompt and tools.`,`A main assistant hands "research this company" to a research agent with web tools.`,`A quiz-master subagent with a strict prompt that Study Buddy calls.`,``),
+F(`Streaming an agent`,`agent.stream(..., stream_mode=["updates", "messages"])`,`See each step as it finishes, and tokens as they are written.`,`A chat UI streams the answer while showing which tool ran.`,`Your «--stream» flag; add «messages» mode for token-by-token output.`,`p3`)
+]},
+{id:'lc-middleware',l:'lc',t:'Middleware',m:'Middleware',lead:`Hooks that run around each model and tool call inside «create_agent». Most of what is new in LangChain 1.x lives here, and your installed langchain 1.5.2 ships every built-in below.`,f:[
+G(`Context and cost`),
+F(`SummarizationMiddleware`,`SummarizationMiddleware(model, trigger=("tokens", 3000))`,`Replaces old messages with a summary once the chat passes a size, keeping recent messages intact.`,`A long coaching conversation goes on for hours without hitting the context limit.`,`Your «--summarize» flag.`,`p3`),
+F(`ContextEditingMiddleware`,`ContextEditingMiddleware(edits=[ClearToolUsesEdit(...)])`,`Clears old tool results once the context passes a threshold, leaving a placeholder. Mirrors Anthropic's clear-tool-uses feature.`,`A coding agent that has read forty files drops the old file contents but keeps its reasoning.`,`Note excerpts are the bulk of each turn; clear old ones instead of summarising the whole chat.`,``,`ContextEditingMiddleware(edits=[ClearToolUsesEdit(trigger=4000, keep=2)])`),
+F(`AnthropicPromptCachingMiddleware`,`from langchain_anthropic.middleware import AnthropicPromptCachingMiddleware`,`Marks the stable start of each request (system prompt, tool schemas) for Anthropic prompt caching, so repeated input is billed at a fraction of the price.`,`An agent with a long system prompt cuts input cost on every turn after the first.`,`Your system prompt and four tool schemas are the same every turn: cache them.`,``,`AnthropicPromptCachingMiddleware(ttl="5m")`),
+F(`LLMToolSelectorMiddleware`,`LLMToolSelectorMiddleware(max_tools=3)`,`A small model picks the relevant tools first; the main model only sees those.`,`An internal agent with sixty tools sends five schemas per call instead of sixty.`,`Worth it once you pass about ten tools (quiz, plan, web, wiki, deck tools).`,``),
+F(`ProviderToolSearchMiddleware`,`ProviderToolSearchMiddleware(searchable_tools=[...])`,`Hides chosen tool schemas behind the provider's server-side tool search; the model loads a schema only when it needs that tool.`,`An agent connected to several MCP servers with hundreds of tools.`,`Later, if MCP servers add dozens of tools.`,``),
+G(`Safety and control`),
+F(`HumanInTheLoopMiddleware`,`HumanInTheLoopMiddleware(interrupt_on={"save_flashcard": True})`,`Pauses before chosen tools and waits for approve, edit or reject.`,`A finance agent drafts payments but a person approves each one.`,`You use it for «save_flashcard».`,`p3 p6`),
+F(`PIIMiddleware`,`PIIMiddleware("email", strategy="redact")`,`Finds emails, card numbers, IPs, MAC addresses, URLs or your own pattern in input, output or tool results, then blocks, redacts, masks or hashes them.`,`A support bot masks card numbers before they reach the model or the logs.`,`Redact email addresses from pasted notes before they go to the API.`,``),
+F(`AutoModeMiddleware`,`AutoModeMiddleware(tools=["delete_flashcard"])`,`A decision model scores each call to the listed tools for risk; risky or unauthorised calls are blocked with an error message instead of run.`,`An ops agent restarts services on its own, but destructive actions the user didn't ask for are blocked.`,`Fewer approval prompts: let safe saves through, block deletes you didn't ask for.`,``),
+F(`ModelRefusalMiddleware`,`ModelRefusalMiddleware()`,`Treats a model's refusal as an error, so a fallback model can try instead of the refusal being returned as the answer.`,`A content pipeline must not store a refusal as a finished product description.`,`Rarely needed for study notes; good to know.`,``),
+G(`Reliability`),
+F(`ModelCallLimitMiddleware`,`ModelCallLimitMiddleware(run_limit=8)`,`Caps model calls per run («run_limit») or across a whole thread («thread_limit»). At the cap the run ends cleanly with a message («exit_behavior="end"», the default) or raises an error («"error"»).`,`A customer agent can't loop for minutes and run up cost, and a free tier gets a fixed number of model calls per conversation.`,`Your «build_agent» caps each question at 8 model calls; a model that keeps asking for tools ends with "Model call limits exceeded: run limit (8/8)".`,`p3 p6`,`ModelCallLimitMiddleware(run_limit=8)                              # per question (yours)
+ModelCallLimitMiddleware(thread_limit=200, exit_behavior="error")  # whole chat, then raise`),
+F(`ToolCallLimitMiddleware`,`ToolCallLimitMiddleware(tool_name="search_notes", run_limit=4)`,`Caps calls to one named tool (or to all tools if «tool_name» is left out), per run or per thread. By default («exit_behavior="continue"») calls over the cap are blocked with an error message and the agent carries on; «"end"» stops the run and «"error"» raises.`,`A support agent may issue at most one refund per conversation, however the chat goes.`,`You cap «search_notes» at 4 per question; your p6 supervisor caps «issue_refund» at 1.`,`p3 p6`),
+F(`ModelRetryMiddleware`,`ModelRetryMiddleware(max_retries=2, backoff_factor=2.0)`,`Retries a failed model call with exponential backoff and jitter, optionally only for chosen exceptions. «on_failure» decides what happens when the retries run out.`,`A chat app retries the provider's "overloaded" errors at busy times instead of showing users a failure.`,`Retry "overloaded" errors from the API instead of crashing mid-chat.`,``),
+F(`ToolRetryMiddleware`,`ToolRetryMiddleware(tools=["search_notes"], max_retries=3)`,`The same retry logic for tool calls, for every tool or only the ones you list.`,`An agent calling a flaky internal API retries timeouts before giving up.`,`Retry «search_notes» if the index file is being rebuilt when it reads it.`,``),
+F(`ModelFallbackMiddleware`,`ModelFallbackMiddleware("anthropic:claude-sonnet-5-5")`,`When the main model errors, try the next one in the list.`,`A product keeps answering during one provider's outage.`,`Haiku first, then a Groq model, so the chat keeps working.`,``),
+F(`ToolErrorMiddleware`,`ToolErrorMiddleware(on_error=...)`,`One place to decide which tool exceptions become error messages the model can read; anything you don't handle still stops the run.`,`Turn "record not found" into a readable error, but stop the run on authentication failures.`,`Replace the «handle_tool_error = True» lines with one rule.`,``),
+G(`New abilities`),
+F(`TodoListMiddleware`,`TodoListMiddleware()`,`Adds a «write_todos» tool and instructions, so the agent plans multi-step work and shows its progress.`,`A migration agent tracks twelve steps and shows which are done.`,`"Plan two weeks of Kafka revision" becomes a visible checklist.`,``),
+F(`ModelRouterMiddleware`,`ModelRouterMiddleware(choices=..., classifier=...)`,`Beta. Classifies the first user message once and picks the model for the whole run; the choice and its confidence stay in state.`,`Simple billing questions go to a cheap model, contract questions to the strongest.`,`"What's 17% of 2,340?" goes to Haiku; "compare Kafka and RabbitMQ" to Sonnet.`,``),
+F(`ShellToolMiddleware`,`ShellToolMiddleware(execution_policy=DockerExecutionPolicy(...))`,`Gives the agent a long-lived shell, on the host, in a Docker container or in a sandbox.`,`A data agent runs analysis scripts inside a throwaway container.`,`Run the Go snippets from your notes in Docker to check they compile.`,``),
+F(`FilesystemFileSearchMiddleware`,`FilesystemFileSearchMiddleware(root_path="notes")`,`Adds glob and grep tools over a folder.`,`An internal docs assistant finds the exact config key in a repository.`,`Exact-text search next to vector search: grep finds «acks=all» literally.`,``),
+F(`Claude memory and editor tools`,`StateClaudeMemoryMiddleware()  FilesystemClaudeMemoryMiddleware(...)`,`From «langchain_anthropic.middleware»: Anthropic's memory tool, where Claude keeps its own files under «/memories», plus text-editor and bash tools.`,`A coding assistant keeps its own notes about a project between sessions.`,`Claude keeps «/memories/progress.md» of what you've mastered.`,``),
+F(`LLMToolEmulator`,`LLMToolEmulator(tools=["calendar"])`,`A model invents plausible tool results, so you can test an agent's flow before the real tools exist.`,`A team designs an agent's conversation flow before the backend APIs are built.`,`Prototype a calendar tool for exam dates before writing it.`,``),
+G(`Write your own`),
+F(`Hook decorators`,`@before_agent @before_model @after_model @after_agent @wrap_model_call @wrap_tool_call`,`Six places to run your code: once per run, around each model call, or around each tool call.`,`A platform team logs every tool call with its timing and outcome.`,`Time «search_notes» and print slow queries.`,`p4`,`@wrap_tool_call
+def timed(request, handler):
+    start = time.perf_counter()
+    result = handler(request)
+    print(request.tool_call["name"], round(time.perf_counter() - start, 2), "s")
+    return result`),
+F(`Jumping out early`,`@hook_config(can_jump_to=["end"])`,`A before or after hook can return «{"jump_to": "end"}» to finish the run, or jump to the model or the tools.`,`A guardrail ends the run when input is clearly off limits.`,`End the run at once when you type "stop quiz".`,``),
+F(`AgentMiddleware class`,`class QuizMiddleware(AgentMiddleware)`,`Bundle hooks, extra state fields and tools into one reusable class.`,`A company-wide audit middleware that every team adds to its agents.`,`A QuizMiddleware that brings its own score state and quiz tools.`,``)
+]},
+{id:'lc-retrieval',l:'lc',t:'Retrieval and RAG',m:'Retrieval',lead:`Getting the right text in front of the model. Loaders need «langchain-community»; in 1.x the older advanced retrievers moved to «langchain-classic». Neither is in your venv yet.`,f:[
+G(`Load and split`),
+F(`Document loaders`,`PyPDFLoader  WebBaseLoader  YoutubeLoader  DirectoryLoader`,`Read sources into Documents with «page_content» and «metadata». Hundreds exist for files, sites and apps.`,`An HR assistant indexes policy PDFs and intranet pages.`,`Index lecture PDFs and YouTube transcripts, not only Markdown.`,``),
+F(`RecursiveCharacterTextSplitter`,`RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150)`,`Splits on paragraphs, then lines, then words, to keep chunks under a size.`,`The default first choice for any document collection.`,`Your p2 index uses 1000 and 150.`,`p2`),
+F(`MarkdownHeaderTextSplitter`,`MarkdownHeaderTextSplitter([("#", "h1"), ("##", "h2")])`,`Splits on Markdown headings and stores each chunk's headings as metadata.`,`A docs site search where every chunk knows its page section.`,`Your notes are Markdown: cite «[kafka-basics.md, Delivery]» instead of only the file.`,``),
+F(`Code and format splitters`,`RecursiveCharacterTextSplitter.from_language(Language.GO)`,`Splitters that know code, HTML, JSON and LaTeX, so chunks break at functions and sections.`,`A code-search tool splits at function boundaries, never mid-function.`,`Keep the Go code blocks in go-concurrency.md in one piece.`,``),
+F(`Token-based splitting`,`TokenTextSplitter(chunk_size=400)`,`Size chunks in tokens rather than characters, so they fit an embedding model's limit.`,`A pipeline guarantees every chunk fits its embedding model's 512-token input.`,`bge-small-en-v1.5 reads at most 512 tokens; anything longer is cut silently.`,``),
+G(`Embed and index`),
+F(`Embeddings`,`init_embeddings("provider:model")  .embed_query()  .embed_documents()`,`One interface for embedding models, local or API.`,`A search team swaps embedding vendors behind one interface.`,`You wrap FastEmbed in «common/models.py».`,`p2`),
+F(`Indexing API`,`index(docs, record_manager, vector_store, cleanup="incremental")`,`Remembers a hash of every chunk it indexed, so re-runs embed only new or changed chunks and delete stale ones.`,`A nightly sync of a 50,000-page wiki re-embeds only the pages that changed.`,`Re-index your notes on start-up without re-embedding unchanged files.`,``,`from langchain_core.indexing import index, InMemoryRecordManager
+rm = InMemoryRecordManager("notes")
+rm.create_schema()
+index(docs, rm, vector_store, cleanup="incremental", source_id_key="source")`),
+G(`Retrieve`),
+F(`Retriever search types`,`as_retriever(search_type="similarity_score_threshold", ...)`,`Similarity top-k, MMR for diverse results, or only results above a score.`,`A threshold lets a help bot say "I don't know" instead of answering from a weak match.`,`Make «search_notes» say "No matching notes." honestly when nothing scores well.`,`p2`),
+F(`Metadata filter`,`as_retriever(search_kwargs={"filter": ...})`,`Restrict search to documents whose metadata matches. InMemoryVectorStore takes a Python function; databases take a filter expression.`,`A law firm's search is restricted to one client's documents.`,`"Quiz me only on Kafka" filters by source file.`,``,`retriever = vs.as_retriever(search_kwargs={
+    "k": 4, "filter": lambda doc: doc.metadata["source"].startswith("kafka")})`),
+F(`Multi-query`,`MultiQueryRetriever.from_llm(retriever, llm)`,`The model rewrites one question into several and the results are merged. In «langchain-classic».`,`Vague customer questions still find the right policy page.`,`"that thing about messages not getting lost" still finds «acks=all».`,``),
+F(`Parent document`,`ParentDocumentRetriever(...)`,`Search small chunks for precision, return their larger parent for context. In «langchain-classic».`,`A manual search matches one sentence and returns the whole procedure.`,`Match a sentence, return the whole section of the note.`,``),
+F(`Hybrid (ensemble)`,`EnsembleRetriever(retrievers=[bm25, vector], weights=[0.4, 0.6])`,`Combines keyword and vector results with reciprocal rank fusion. In «langchain-classic»; BM25 needs «rank_bm25».`,`A shop's search finds exact part numbers and fuzzy descriptions alike.`,`Exact terms like «acks=all», «HPA» or «SETNX» match by keyword.`,``),
+F(`Reranking`,`ContextualCompressionRetriever(base_compressor=reranker, ...)`,`Fetch many, then a cross-encoder re-scores each (query, chunk) pair and keeps the best.`,`Fetch 30, keep the best 4: a large quality gain for little cost.`,`FastEmbed, already installed, includes cross-encoder rerankers.`,``),
+F(`Self-query`,`SelfQueryRetriever.from_llm(...)`,`The model turns a request into a search query plus a metadata filter.`,`A property search reads "3 bedrooms under 500k near a park" as a filter and a query.`,`"Cards I saved in November about Kafka."`,``),
+F(`Three shapes of RAG`,`chain  |  retriever as a tool  |  graph that checks itself`,`A fixed two-step chain (one model call, predictable), an agent that decides when to search, or a graph that grades results and retries.`,`FAQ bots use the chain; research assistants use the agent; high-stakes answers add the self-check.`,`You've built all three: p2, p3 and p4.`,`p2 p3 p4`)
+]},
+{id:'lg-core',l:'lg',t:'Graph basics',m:'Graphs',lead:`A graph is a shared state, nodes that update it and edges that decide what runs next. «create_agent» is one of these graphs, built for you.`,f:[
+F(`StateGraph, nodes and edges`,`StateGraph(State).add_node(...).add_edge(START, "a")`,`Nodes are functions that read the state and return updates; edges say what runs next.`,`A document pipeline: extract, check, store, each a node.`,`p4 rebuilt Study Buddy by hand this way.`,`p4 p5 p6`),
+F(`Conditional edges`,`add_conditional_edges("agent", route)`,`A function looks at the state and names the next node.`,`A support ticket goes to "refund" or "answer" after it's classified.`,`Route to "quiz" or "explain" from the detected intent.`,`p4 p5 p6`),
+F(`Reducers`,`messages: Annotated[list, add_messages]`,`Decide how a node's update merges into a key: replace (the default), append, or your own function.`,`Parallel workers each append findings to one list without overwriting each other.`,`Append quiz results to a list as questions are answered.`,`p4 p5 p6`),
+F(`MessagesState`,`class State(MessagesState): topic: str`,`A ready state with a «messages» key using «add_messages»; extend it with your own fields.`,`The starting point of most chat graphs.`,`Used in your p4 rebuild.`,`p4 p6`),
+F(`Input, output and private schemas`,`StateGraph(State, input_schema=In, output_schema=Out)`,`Callers send only the input fields and get only the output fields; internal fields stay hidden.`,`An API accepts «{question}» and returns «{answer, sources}» but never the scratch fields.`,`Expose a clean «{question}» to «{answer, sources}» graph.`,``),
+F(`Command: update and go`,`return Command(update={...}, goto="review")`,`A node updates state and chooses the next node in one return, with no separate routing function.`,`A triage node records its reason and routes in one step.`,`A grader node that records the score and goes to "next_question" or "explain".`,`p5 p6`),
+F(`Overwrite`,`return {"items": Overwrite([])}`,`Bypass a key's reducer and replace its value.`,`Reset the list of drafts after one is approved.`,`Clear the answers list when a new quiz starts.`,``),
+F(`Recursion limit`,`graph.invoke(inputs, {"recursion_limit": 25})`,`The most steps one run may take, so a loop always ends.`,`A self-correcting agent can't loop forever on a hard case.`,`Your p4 loop limits.`,`p4`),
+F(`Draw the graph`,`graph.get_graph().draw_mermaid()`,`Get a Mermaid diagram (or PNG) of the compiled graph.`,`Architecture docs generated from the code, so they never go stale.`,`Paste the p4 graph's diagram into its README.`,`p4`)
+]},
+{id:'lg-memory',l:'lg',t:'Persistence and memory',m:'Memory',lead:`Checkpointers save every step of a thread; the Store keeps facts across threads. Together they give an agent short-term and long-term memory.`,f:[
+F(`Checkpointers`,`InMemorySaver  SqliteSaver  PostgresSaver`,`Save state after every step of every thread. Needed for memory, pausing, resuming and time travel.`,`A support chat resumes exactly where it was after the server restarts.`,`p5 already uses SQLite; give Study Buddy the same so chats survive a restart.`,`p3 p4 p5 p6`),
+F(`Threads and state`,`graph.get_state({"configurable": {"thread_id": "t1"}})`,`Read a thread's current values and which nodes run next.`,`An admin screen shows where each customer's application is stuck.`,`A «/state» command that prints topic, score and message count.`,`p4 p5`),
+F(`Time travel`,`get_state_history()  +  invoke(None, old_config)`,`List every saved step, then replay from any of them; edit a past state with «update_state» to fork.`,`Debug where an agent went wrong and replay from just before the mistake.`,`"Undo my last answer and try again differently."`,`p4 p5`),
+F(`Durability modes`,`graph.invoke(..., durability="sync")`,`Choose when checkpoints are written: «exit» (fastest), «async» (the default) or «sync» (safest).`,`Payment flows use «sync» so no step is lost if the process dies.`,`«exit» is enough for chat; you tried the modes in p5.`,`p5`),
+F(`Store`,`store.put(ns, key, value)  store.get(...)  store.search(ns)`,`Key-value memory shared across threads, organised by namespace tuples such as «("u-42", "cards")».`,`A user profile that every conversation can read.`,`Flashcards per user in the store instead of one JSON file.`,`p5`),
+F(`Semantic search in the store`,`InMemoryStore(index={"embed": emb, "dims": 384})`,`Store items are embedded, so «search(..., query=...)» finds memories by meaning.`,`An assistant recalls "you mentioned you're vegetarian" when you ask for a recipe.`,`Save your mistakes and pull up related ones when you revise that topic.`,``,`store = InMemoryStore(index={"embed": get_embeddings(), "dims": 384})
+store.put(("u-42", "mistakes"), "m1", {"text": "mixed up acks=1 and acks=all"})
+store.search(("u-42", "mistakes"), query="kafka durability", limit=3)`),
+F(`Durable store backends`,`SqliteStore  PostgresStore`,`The same store API on disk or in Postgres; Postgres can use pgvector for semantic search.`,`Production memory for thousands of users.`,`SqliteStore keeps cards and memories next to your checkpoints.`,`p5`),
+F(`Kinds of memory`,`semantic  episodic  procedural`,`Facts about the user, examples of past episodes, and rules the agent updates for itself. The «langmem» library helps extract and manage them.`,`An assistant learns a writer's style and rewrites its own instructions over time.`,`After each session, save facts about how you learn and let the prompt use them.`,``),
+F(`Runtime context in graphs`,`StateGraph(State, context_schema=Ctx)  +  runtime: Runtime[Ctx]`,`Per-run values (user id, database connection, settings) that nodes read without putting them in state.`,`Every node gets the request's tenant and database connection.`,`Pass the user and level to every node of the p4 graph.`,``)
+]},
+{id:'lg-control',l:'lg',t:'Control flow and reliability',m:'Control',lead:`Parallel fan-out, pausing for a person, retries, caching, timeouts and reusable pieces: the controls that make a graph dependable.`,f:[
+F(`Send (fan-out)`,`[Send("write", {"section": s}) for s in sections]`,`Start one node run per item, in parallel, each with its own input; results merge through a reducer.`,`Summarise 200 documents in parallel, then combine.`,`One run per note to make flashcards for all notes at once.`,`p5`),
+F(`interrupt and resume`,`answer = interrupt({...})  then  Command(resume=...)`,`Pause inside a node, wait as long as needed, then continue with the person's reply.`,`An expense claim waits days for a manager's approval.`,`Pause a quiz for your answer, then grade it on resume.`,`p3 p5`),
+F(`Static breakpoints`,`compile(interrupt_before=["tools"])`,`Pause before or after named nodes, for debugging and inspection.`,`Step through an agent node by node in Studio.`,`Pause before each tool to watch what the model chose.`,``),
+F(`RetryPolicy`,`add_node("research", fn, retry_policy=RetryPolicy(max_attempts=3))`,`Retry a failing node with backoff, for chosen exceptions.`,`A scraping node retries timeouts before giving up.`,`Retry the retrieval node on file-lock errors.`,`p5`),
+F(`CachePolicy`,`add_node("fetch", fn, cache_policy=CachePolicy(ttl=3600))`,`Skip re-running a node for the same input within a time window. Compile with a cache such as «langgraph.cache.memory.InMemoryCache».`,`A slow web-fetch node is cached for an hour.`,`Cache retrieval for repeated questions.`,``),
+F(`Node timeouts`,`add_node("search", fn, timeout=10)`,`Cancel a node attempt that runs too long; combine with a retry policy. Works with async nodes.`,`A slow third-party API can't hang a user's request.`,`Give a web-search node ten seconds.`,``),
+F(`Node error handler`,`add_node("extract", fn, error_handler=recover)`,`A function that runs when the node fails, so the graph can recover instead of crashing.`,`Failed extractions go to a human review queue.`,`If retrieval fails, answer "notes unavailable" instead of crashing.`,``),
+F(`Deferred nodes`,`add_node("merge", fn, defer=True)`,`Wait until all pending branches have finished before running.`,`A merge step after parallel branches of different lengths.`,`Combine note search and web search once both are done.`,``),
+F(`Subgraphs`,`builder.add_node("research", research_graph)`,`Use a compiled graph as a node, with its own state.`,`Each team owns a subgraph: search, writing, review.`,`A quiz subgraph you can test on its own.`,`p5`),
+F(`Functional API`,`@entrypoint(checkpointer=...)  +  @task`,`Write plain Python with loops and ifs; tasks are checkpointed and can be interrupted.`,`Add persistence and human approval to an existing script without redrawing it as a graph.`,`You tried this in «functional_api.py».`,`p4`),
+F(`Loops that check themselves`,`generate, grade, retry`,`One node critiques or tests another's output, looping until it passes or hits a limit.`,`Generated code is retried until the tests pass.`,`Your self-checking RAG in p4.`,`p4`)
+]},
+{id:'lg-stream',l:'lg',t:'Streaming',m:'Streaming',lead:`Show progress while a graph runs. Each stream mode gives a different view of the same run, and you can ask for several at once.`,f:[
+F(`values and updates`,`stream_mode="values"  stream_mode="updates"`,`The full state after each step, or only what each node changed.`,`A progress panel lists each completed step.`,`Your «--stream» flag uses updates.`,`p3 p4`),
+F(`messages`,`stream_mode="messages"`,`LLM tokens from any node, with metadata saying which node produced them.`,`A chat UI streams text as it's written.`,`Stream answers token by token.`,`p4`),
+F(`custom`,`get_stream_writer()("50% done")`,`Your own progress events from inside nodes and tools.`,`"Fetched 3 of 10 sources" in a report writer.`,`"Searching notes…", "Grading your answer…".`,`p5`),
+F(`debug, tasks and checkpoints`,`stream_mode="debug"`,`Fine-grained events: each task's start and result, each checkpoint saved.`,`A developer console shows every step's timing.`,`Watch exactly when checkpoints are written.`,``),
+F(`Several modes at once`,`stream_mode=["updates", "messages", "custom"]`,`Each chunk arrives as «(mode, data)», so one loop handles tokens, steps and progress.`,`A front end shows tokens and a step list from one stream.`,`One loop in «chat.py» for tokens and tool steps.`,``),
+F(`Streaming subgraphs`,`graph.stream(..., subgraphs=True)`,`Include events from inside subgraphs, each tagged with its path.`,`Show which sub-agent is speaking.`,`Show progress from inside a quiz subgraph.`,`p5`)
+]},
+{id:'lg-multi',l:'lg',t:'Multi-agent patterns',m:'Multi-agent',lead:`Ways to split work across several agents or steps. Pick the simplest pattern that fits; many apps need only one agent with good tools.`,f:[
+F(`ToolNode and tools_condition`,`ToolNode(tools)  +  add_conditional_edges("agent", tools_condition)`,`A prebuilt node that runs the tool calls in the last message, and a router that sends to it when there are any.`,`The quickest hand-built agent loop.`,`Used in your p4 rebuild.`,`p4`),
+F(`Supervisor`,`supervisor, specialists, back to supervisor`,`One agent decides which specialist works next and when the job is done.`,`A help desk where a supervisor routes to billing, shipping and returns agents.`,`p6 is this. For Study Buddy: a supervisor over a tutor and an examiner.`,`p6`),
+F(`Handoffs`,`Command(goto="billing", graph=Command.PARENT)`,`An agent passes control, and the context so far, directly to another agent.`,`A sales agent hands a customer to support with the conversation so far.`,`The explainer hands over to the examiner after you say "test me".`,`p6`),
+F(`Swarm`,`pip install langgraph-swarm`,`Agents hand off to each other directly; the system remembers who was last active and returns there.`,`A travel assistant moves between flight and hotel agents as the user changes subject.`,`Tutor and examiner take turns without a supervisor.`,``),
+F(`Orchestrator and workers`,`plan, then Send to workers, then combine`,`One step plans the parts, parallel workers each do one, a final step combines them.`,`A report with sections written in parallel.`,`p5 does this; for Study Buddy, a study guide written section by section.`,`p5`),
+F(`Plan and execute`,`planner, executor, replanner`,`Write a plan, run one step at a time, revise the plan with what was learned.`,`A trip planner books things in order and adapts when one is full.`,`Build a revision plan, then work through it session by session.`,``),
+F(`Deep agents`,`create_deep_agent(tools=..., system_prompt=...)`,`The «deepagents» library: create_agent plus planning, a virtual file system, subagents and a long default prompt, for long multi-step jobs.`,`A research agent works for minutes and writes a long report to files.`,`A "deep study" mode that researches a topic and writes a study guide.`,``),
+F(`RemoteGraph`,`RemoteGraph("desk", url="http://localhost:2024")`,`Call a graph deployed on Agent Server as if it were local, even as a node inside another graph.`,`Team B's agent uses team A's deployed agent as one of its steps.`,`Let the p6 desk call a deployed Study Buddy.`,``)
+]},
+{id:'lg-deploy',l:'lg',t:'Deploy and serve',m:'Deploy',lead:`Run graphs as a service with threads, background runs, schedules and auth, then talk to them from any client.`,f:[
+F(`Agent Server`,`langgraph dev  +  langgraph.json`,`Serves your graphs over HTTP with threads, runs, persistence and streaming built in.`,`A company runs its support agent as an API behind web, mobile and chat front ends.`,`Serve Study Buddy the way p6 is served.`,`p6`),
+F(`Studio`,`langgraph dev, then open Studio`,`A visual debugger: see the graph, run it, inspect and edit state, rewind.`,`Product people try an agent and report a bad step with a link.`,`Watch Study Buddy's loop and edit state mid-run.`,`p6`),
+F(`SDK client`,`get_client(url=...)  client.runs.stream(...)`,`Python and JavaScript clients for threads, runs, assistants and the store.`,`A web app's backend talks to the agent through the SDK.`,`A small web front end for Study Buddy.`,`p6`),
+F(`Double-texting`,`multitask_strategy="reject" | "enqueue" | "interrupt" | "rollback"`,`What happens when a user sends a new message while the last run is still going.`,`A chat app interrupts the old answer when the user corrects themselves.`,`"interrupt" suits a study chat.`,`p6`),
+F(`Background runs and webhooks`,`client.runs.create(..., webhook="https://...")`,`Start a run and come back later; a webhook is called when it finishes.`,`A ten-minute report run notifies a team channel when it's ready.`,`"Build me a study guide" runs in the background.`,``),
+F(`Cron jobs`,`client.crons.create(assistant_id, schedule="0 8 * * *", input=...)`,`Run an assistant on a schedule.`,`A daily digest of yesterday's support issues.`,`Every morning, make five review questions from what you studied yesterday.`,``),
+F(`Assistants`,`client.assistants.create(graph_id, config=...)`,`Several named, versioned configurations (prompt, model, tools) of one graph.`,`One support graph with an assistant per brand.`,`A "Kafka tutor" and a "Kubernetes tutor" from one graph.`,``),
+F(`Custom auth`,`auth = Auth()  @auth.authenticate  @auth.on`,`Check who is calling and restrict which threads and data they can see.`,`Each customer sees only their own threads.`,`Per-user decks once more than one person uses it.`,``),
+F(`MCP endpoint`,`/mcp on Agent Server`,`Deployed agents can be exposed as MCP tools, so any MCP client can call them.`,`An IDE assistant calls the company's deployed agent as a tool.`,`Use Study Buddy as a tool from Claude Desktop or Claude Code.`,``),
+F(`Agent Chat UI`,`agent-chat-ui (Next.js app)`,`A ready chat front end that connects to any deployed graph and shows tool calls and interrupts.`,`A demo for stakeholders in minutes, with no front-end work.`,`A browser UI for Study Buddy without writing one.`,``)
+]},
+{id:'vec-basics',l:'vec',t:'How vector search works',m:'Basics',lead:`Embeddings turn text into vectors, and similar meanings land close together. These are the ideas every vector database is built on.`,f:[
+F(`Embeddings`,`embed_query("what is acks=all")  →  [0.12, -0.03, ...]`,`A model turns text into a list of numbers; texts with similar meaning get nearby vectors.`,`"laptop won't turn on" matches a help article titled "device fails to boot".`,`What makes «search_notes» work.`,`p2`),
+F(`Dimensions and model choice`,`bge-small-en-v1.5: 384 dimensions`,`More dimensions often mean better quality but more memory and slower search. Local models are free; API models are often stronger. Anthropic points to Voyage AI for embeddings.`,`A team tests three models on its own questions before choosing one.`,`Try bge-base (768 dimensions) on your 20-question set and compare hit rate.`,`p2`),
+F(`Query and passage embedding`,`model.query_embed(q)  model.passage_embed(docs)`,`Some models expect questions and documents to be embedded differently; bge and e5 add an instruction to queries. FastEmbed's two methods handle this.`,`Search quality drops quietly when a team embeds queries as if they were passages.`,`Your «FastEmbedEmbeddings» already does this right.`,`common`),
+F(`Distance metrics`,`cosine  dot product  Euclidean (L2)`,`How closeness is measured. On normalised vectors all three give the same ranking. Use the one the embedding model was trained for.`,`A team gets odd results after switching metric without re-checking.`,`bge is meant for cosine similarity, which InMemoryVectorStore uses.`,``),
+F(`Chunk size`,`chunk_size=1000, chunk_overlap=150`,`Small chunks match precisely but carry little context; big chunks carry context but their vector is diluted.`,`FAQ answers use small chunks; contracts use bigger ones with overlap.`,`Your index is c1000-o150; try 500/100 and compare.`,`p2`),
+F(`Matryoshka embeddings`,`output dimensions 1024 → 256`,`Some models let you cut vectors short with little quality loss.`,`A 50-million-document index stores 256-dimension vectors in a quarter of the memory.`,`Not needed at your size; useful to know.`,``),
+F(`Sparse vectors`,`SparseTextEmbedding("Qdrant/bm25")`,`A vector of word weights, as in BM25 or SPLADE. Strong at exact terms, codes and names.`,`Searching error codes and part numbers.`,`FastEmbed has sparse models; pair them with your dense ones for hybrid search.`,``),
+F(`Image embeddings`,`ImageEmbedding("Qdrant/clip-ViT-B-32-vision")`,`CLIP-style models place images and text in one space, so text can find images.`,`Search product photos by "red sneakers with a white sole".`,`Find diagrams in your notes by describing them.`,``)
+]},
+{id:'vec-search',l:'vec',t:'Search features',m:'Search',lead:`Beyond plain top-k: filters, diversity, keyword matching and rerankers are where retrieval quality is won.`,f:[
+F(`Top-k similarity`,`similarity_search(q, k=4)`,`Return the k nearest chunks.`,`The default in most RAG apps.`,`«search_notes» returns 4.`,`p2`),
+F(`Score threshold`,`similarity_search_with_relevance_scores(q)`,`Keep only results above a similarity score.`,`A support bot hands over to a person when nothing is close enough.`,`Say "not in your notes" when nothing passes.`,``),
+F(`Metadata filtering`,`filter={"topic": "kafka"}`,`Restrict search by fields such as source, date or user. Filtering during the search (pre-filter) still returns k results; filtering afterwards can return fewer.`,`A shop's search: in stock, under 50, size 42.`,`Filter by topic, or by when a note was added.`,``),
+F(`MMR (diversity)`,`max_marginal_relevance_search(q, k=4, fetch_k=20, lambda_mult=0.5)`,`Pick results that are relevant but different from each other.`,`A news search shows several angles, not five copies of one story.`,`Avoid four near-identical chunks from one Kafka note.`,``),
+F(`Hybrid search`,`RRF score = Σ 1 / (60 + rank)`,`Run keyword and vector search, then merge the two lists with reciprocal rank fusion.`,`Site search where names and meanings both matter.`,`Find «SETNX» exactly and "lock in Redis" by meaning.`,``),
+F(`Reranking`,`TextCrossEncoder("Xenova/ms-marco-MiniLM-L-6-v2")`,`A cross-encoder reads the query and each chunk together: more accurate than vectors, too slow for every chunk. Rerank the top 20 to 50.`,`Legal search fetches 50 and shows the best 5.`,`FastEmbed, already installed, can rerank locally.`,``,`from fastembed.rerank.cross_encoder import TextCrossEncoder
+reranker = TextCrossEncoder("Xenova/ms-marco-MiniLM-L-6-v2")
+scores = list(reranker.rerank(query, [d.page_content for d in docs]))
+best = [d for _, d in sorted(zip(scores, docs), key=lambda x: -x[0])][:4]`),
+F(`Late interaction (ColBERT)`,`LateInteractionTextEmbedding("colbert-ir/colbertv2.0")`,`One vector per token instead of per chunk, matched token by token. More precise, more storage.`,`High-precision search in medical or legal text.`,`Overkill for ten notes; know it exists.`,``),
+F(`Grouping`,`group_by="source"`,`Return the best hit per document instead of several chunks of one document. Qdrant and others support it.`,`A job search shows one result per company.`,`One excerpt per note file.`,``),
+F(`Recommendation`,`search by positive and negative examples`,`Find items like these and unlike those, using stored vectors as the query.`,`A music service suggests tracks like the ones you saved.`,`"More cards like this one."`,``),
+F(`HyDE (hypothetical answer)`,`embed(llm("Write an answer to: " + q))`,`Embed a made-up answer instead of the short question; it often lands closer to real answers.`,`Short queries match long technical documents better.`,`"acks?" becomes a paragraph about Kafka acknowledgements before searching.`,``),
+F(`Semantic cache`,`hit if similarity(q, cached_q) > 0.95`,`Store questions with their answers; a new question close enough to an old one gets the stored answer.`,`An FAQ bot skips the model for the hundredth "how do I reset my password".`,`"What is acks=all?" asked every week.`,``)
+]},
+{id:'vec-ops',l:'vec',t:'Running a vector DB',m:'Operations',lead:`What changes once the index is large, shared or updated every day.`,f:[
+F(`IDs and upserts`,`add_documents(docs, ids=[...])`,`Give each chunk a stable id (file plus chunk number, or a content hash) so re-indexing replaces rather than duplicates.`,`A catalogue re-index updates 2,000 changed products in place.`,`Ids like «kafka-basics.md:3».`,``),
+F(`Index types`,`flat  HNSW  IVF  DiskANN`,`Flat compares with every vector (exact). HNSW is a graph that finds near neighbours fast (approximate). IVF searches only nearby clusters. DiskANN keeps the index on SSD.`,`Under about 100,000 vectors flat is fine; millions need HNSW or IVF.`,`InMemoryVectorStore is flat and exact: right for your size.`,``),
+F(`HNSW settings`,`m=16  ef_construction=200  ef_search=64`,`More links and a wider search give better recall at the cost of memory and speed.`,`A team raises ef_search until recall@10 stops improving.`,`Matters only if you move to Qdrant or pgvector.`,``),
+F(`Quantization`,`scalar int8 (4× smaller)  binary (32× smaller)`,`Store compressed vectors, search fast, then rescore the top hits with full vectors.`,`Fit 100 million vectors in RAM.`,`Not needed now.`,``),
+F(`Collections and multi-tenancy`,`collection per tenant, or one with a tenant_id filter`,`Separate collections isolate data; one shared collection with an indexed tenant field scales to many small tenants.`,`A SaaS app with 10,000 customers uses one collection with a tenant filter.`,`One collection filtered by user id, once decks are per user.`,``),
+F(`Persistence and backups`,`save_local()  persist_directory  snapshots`,`Save the index to disk, or snapshot a server, so a restart or a bad re-index isn't a disaster.`,`Restore yesterday's snapshot after a broken re-index.`,`Your p2 index is saved as «store.json».`,`p2`),
+F(`Re-embedding on model change`,`store the embedding model id with the index`,`Vectors from different models can't be compared; changing model means re-embedding everything.`,`A team migrates 10 million documents with dual writes to the old and new indexes.`,`You already store «embeddings_id» and rebuild on a mismatch.`,`common`),
+F(`Retrieval metrics`,`hit rate  recall@k  MRR  nDCG`,`Measure whether the right chunks come back, and how high, on a labelled question set.`,`Deploys are blocked if recall@5 drops.`,`Your «evaluate_rag.py»; add MRR to see ranking, not just hits.`,`p2`)
+]},
+{id:'vec-pick',l:'vec',t:'Choosing a vector DB',m:'Choosing',lead:`The main options, from a list in your Python process to a managed cloud service. Each has a LangChain integration package.`,f:[
+F(`InMemoryVectorStore`,`langchain-core (built in)`,`A list in your Python process with exact cosine search. Nothing to install.`,`Tests, prototypes, a few thousand chunks.`,`What you use. Fine until many notes or many users.`,`p2`),
+F(`FAISS`,`pip install faiss-cpu langchain-community`,`Meta's library for fast in-process similarity search, with many index types. Saves to files; no server.`,`Millions of vectors on one machine, with no service to run.`,`A step up if notes grow to tens of thousands of chunks.`,``),
+F(`Chroma`,`pip install langchain-chroma`,`Open source; runs embedded in your app with a folder on disk, or as a server. Metadata filters and a simple API.`,`Local-first apps and prototypes that need persistence.`,`The easiest persistent upgrade from your JSON file.`,``),
+F(`LanceDB`,`pip install lancedb langchain-community`,`Embedded and file-based (Lance format), with full-text and vector search; good with images and large tables.`,`Multimodal datasets kept as files on disk or object storage.`,`If you index images and PDFs together.`,``),
+F(`Qdrant`,`pip install langchain-qdrant`,`Open-source vector database (local, Docker or cloud) with rich payload filters, sparse plus dense hybrid, multivector and quantization. Made by the team behind FastEmbed.`,`Production search with heavy filtering and hybrid queries.`,`Pairs naturally with your FastEmbed models; run it in Docker.`,``),
+F(`pgvector`,`pip install langchain-postgres`,`Vectors inside Postgres, with HNSW or IVFFlat indexes and ordinary SQL joins and transactions.`,`You already run Postgres and want vectors next to users and orders.`,`If you add Postgres for checkpoints and users, keep vectors there too.`,``),
+F(`Pinecone`,`pip install langchain-pinecone`,`Fully managed serverless vector database with namespaces and sparse plus dense search.`,`Teams that want no infrastructure to run.`,`Only if you deploy for many users.`,``),
+F(`Weaviate`,`pip install langchain-weaviate`,`Open-source vector database with built-in BM25 hybrid search and optional embedding modules.`,`Hybrid search out of the box.`,`An alternative to Qdrant.`,``),
+F(`Milvus and Zilliz`,`pip install langchain-milvus`,`Distributed vector database for very large collections, with GPU index options.`,`Billions of vectors.`,`Far beyond what you need.`,``),
+F(`Elasticsearch and OpenSearch`,`pip install langchain-elasticsearch`,`Search engines with kNN vector search beside mature keyword search and aggregations.`,`Companies that already run Elasticsearch for logs or site search.`,`Not worth running just for notes.`,``),
+F(`Redis`,`pip install langchain-redis`,`In-memory database with vector search, plus semantic caching and chat-history helpers.`,`Low-latency search and a semantic cache in one service.`,`Semantic cache and vector search in one place.`,``),
+F(`MongoDB Atlas Vector Search`,`pip install langchain-mongodb`,`Vector search inside MongoDB Atlas, next to your documents.`,`Apps whose data already lives in MongoDB.`,`Only if your app data is in MongoDB.`,``)
+]},
+{id:'ls-trace',l:'ls',t:'Tracing and monitoring',m:'Tracing',lead:`LangSmith records every run as a trace. Tracing is what you already use; these features turn traces into monitoring and feedback.`,f:[
+F(`Tracing`,`LANGSMITH_TRACING=true`,`Every model, tool, retriever and node call, nested in one tree with inputs, outputs, tokens and timing.`,`Open the trace of one customer's bad answer to see which step went wrong.`,`Open a two-tool question's trace to see both calls.`,`p1–p6`),
+F(`@traceable`,`@traceable(name="grade", tags=["quiz"])`,`Trace your own plain functions, with names, tags and metadata.`,`A team sees its own preprocessing in the same trace as the model calls.`,`Trace the safe_eval calculator and the deck file writes.`,``),
+F(`Tags and metadata`,`config={"tags": [...], "metadata": {"user": "u-42"}}`,`Labels on runs that you can filter, group and chart by.`,`Compare quality by app version or customer tier.`,`Tag runs with mode ("quiz", "explain") and topic.`,``),
+F(`Threads view`,`metadata={"thread_id": "..."}`,`Traces with the same thread or session id are grouped into one conversation.`,`A support lead reads whole conversations, not single calls.`,`See a whole study session as one thread.`,``),
+F(`Dashboards and alerts`,`Monitoring: dashboards and alerts`,`Charts of latency, cost, errors and feedback per project, with alerts on thresholds.`,`On-call is paged when the error rate passes 5%.`,`Watch weekly token cost.`,``),
+F(`User feedback`,`client.create_feedback(run_id, key="thumbs", score=1)`,`Attach scores and comments to a run, from users or from code.`,`Thumbs up and down in a chat UI, tied to the exact trace.`,`«/good» and «/bad» commands that score the last answer.`,`p6`),
+F(`Annotation queues`,`Annotation queues`,`People review sampled runs, score them and add good or bad ones to a dataset.`,`Support leads review twenty bot chats a day.`,`Review the week's chats and add the bad answers to your tests.`,``),
+F(`Hide sensitive data`,`Client(hide_inputs=..., hide_outputs=...)`,`Keep inputs and outputs, or parts of them, out of traces.`,`A health app keeps patient text out of its traces.`,`Only needed if users paste personal data.`,``)
+]},
+{id:'ls-eval',l:'ls',t:'Evaluation',m:'Evaluation',lead:`Turn "it seems better" into numbers: datasets of questions, evaluators that score answers, and experiments you can compare.`,f:[
+F(`Datasets`,`client.create_dataset(...)  client.create_examples(...)`,`Inputs with expected outputs, versioned.`,`200 real support questions with approved answers.`,`Your «qa.json» and «tool_cases.json».`,`p2 p3 p4 p5`),
+F(`Code evaluators`,`def right_tools(outputs, reference_outputs) -> bool`,`Functions that score an output: exact match, valid JSON, the right tools called.`,`Check that an extraction always returns a valid invoice total.`,`Your «right_tools» evaluator.`,`p3`),
+F(`LLM-as-judge`,`a grader prompt with structured output`,`A model scores answers for correctness, groundedness or tone against a rubric.`,`Grade whether answers are supported by the retrieved sources.`,`Your p2 judge; add "is it brief and friendly?" for Study Buddy.`,`p2`),
+F(`Experiments`,`evaluate(target, data="qa", evaluators=[...])`,`Run a version of your app over a dataset and store the scores, so versions can be compared side by side.`,`Compare prompt v1 and v2 before shipping.`,`Compare Haiku with Sonnet on your 20 questions.`,`p2 p3 p4 p5`),
+F(`Pairwise comparison`,`evaluate(("exp-a", "exp-b"), evaluators=[prefer_one])`,`A judge sees two experiments' answers to the same input and picks the better one.`,`Choose between two models when both pass every check.`,`Decide whether summarisation hurts answer quality.`,``),
+F(`Online evaluators`,`rules on a tracing project`,`Evaluators that run on live traces automatically, sampled or filtered.`,`Flag production answers with no citations.`,`Flag answers that cite no note file.`,``),
+F(`Pytest plugin`,`@pytest.mark.langsmith`,`Tests are logged to LangSmith as an experiment, with their inputs, outputs and feedback.`,`CI results become experiments that can be compared run to run.`,`Log your 53 tests as experiments.`,``),
+F(`Playground`,`Playground`,`Edit a prompt or model settings and run it against a dataset in the browser.`,`A product manager tries prompt wording without touching code.`,`Tune the system prompt against your tool cases.`,``),
+F(`Regression gate`,`fail CI if scores drop`,`Compare a new experiment with a baseline and block the change if quality falls.`,`A deploy is blocked when groundedness drops 5 points.`,`p6's «check.py»; reuse it for Study Buddy's tool choice.`,`p6`)
+]}
+];
+
+const IDEAS={id:'ideas',l:'ix',t:'Ideas for Study Buddy',m:'Ideas',lead:`Each idea combines stations from several lines. Sizes assume your current setup: S is an evening, M a weekend, L a week or more.`,groups:[
+{t:'Quick wins',e:'An evening each',s:'S',items:[
+[`Honest search with sources`,`«search_notes» returns «(text, docs)» so the chat can show which files were used, and a score threshold makes it say "not in your notes" instead of stretching a weak match.`,[['lc-tools','content_and_artifact'],['vec-search','Score threshold'],['lc-prompts','Standard content blocks']]],
+[`List and delete cards`,`Add «list_flashcards» and «delete_flashcard». Deleting goes behind approval, or behind a risk check so only unrequested deletes are stopped.`,[['lc-tools','@tool'],['lc-middleware','HumanInTheLoopMiddleware'],['lc-middleware','AutoModeMiddleware']]],
+[`Cheaper every turn`,`Cache the system prompt and tool schemas, and clear old note excerpts instead of summarising the whole chat.`,[['lc-middleware','AnthropicPromptCachingMiddleware'],['lc-middleware','ContextEditingMiddleware'],['lc-prompts','trim_messages']]],
+[`Keeps working when the API doesn't`,`Retry overloaded errors, fall back to a second model, and save threads to SQLite so a crash loses nothing.`,[['lc-middleware','ModelRetryMiddleware'],['lc-middleware','ModelFallbackMiddleware'],['lg-memory','Checkpointers']]],
+[`Section-level citations`,`Split notes on their Markdown headings and keep code blocks whole, so answers cite «[kafka-basics.md, Delivery]».`,[['lc-retrieval','MarkdownHeaderTextSplitter'],['lc-retrieval','Code and format splitters']]],
+[`Quiz me only on Kafka`,`A topic argument limited to your note topics, passed through to a metadata filter on the retriever.`,[['lc-tools','Argument schemas'],['lc-retrieval','Metadata filter']]]
+]},
+{t:'Next steps',e:'A weekend each',s:'M',items:[
+[`Quiz mode with a score`,`A quiz tool asks a question, a structured grader returns {correct, feedback}, and the score lives in agent state, so the prompt can adapt as you go.`,[['lc-agents','Custom state'],['lc-tools','Return a Command'],['lc-structured','Agent response_format'],['lc-agents','Dynamic system prompt']]],
+[`Cards from a whole note`,`One call returns a list of flashcards; run it over every note in parallel and approve the batch once.`,[['lc-structured','Extract a list'],['lc-models','invoke, stream, batch, async'],['lg-control','Send (fan-out)']]],
+[`Per-user decks`,`Your TODO: a user id in runtime context, read by tools through ToolRuntime, with cards kept in the store under the user's namespace.`,[['lc-agents','Runtime context'],['lc-tools','ToolRuntime'],['lg-memory','Store']]],
+[`Remembers your weak spots`,`An after-agent hook saves mistakes to a searchable store; the dynamic prompt pulls related ones when you return to that topic.`,[['lg-memory','Semantic search in the store'],['lc-middleware','Hook decorators'],['lc-agents','Dynamic system prompt']]],
+[`Better search, measured`,`Add keyword search beside vectors, rerank the top 20 with FastEmbed's cross-encoder, and prove it with your existing RAG evaluation.`,[['vec-search','Hybrid search'],['vec-search','Reranking'],['vec-ops','Retrieval metrics']]],
+[`PDFs, web pages and lecture videos`,`Load more than Markdown, and use the indexing API so each restart only embeds what changed.`,[['lc-retrieval','Document loaders'],['lc-retrieval','Indexing API'],['vec-ops','IDs and upserts']]],
+[`Answers beyond your notes`,`When the notes miss, search the web or Wikipedia and label the answer as not from your notes.`,[['lc-models','Server-side tools'],['lc-tools','Ready-made tools']]],
+[`Snap a page, get cards`,`Send a photo of a textbook page and get a list of flashcards back, after checking the model can read images.`,[['lc-models','Images and files as input'],['lc-structured','Extract a list'],['lc-models','Model profile']]]
+]},
+{t:'Bigger builds',e:'A week or more',s:'L',items:[
+[`Spaced repetition`,`Each card gets a next-review date in the store; a daily scheduled run picks the cards that are due and quizzes you on them.`,[['lg-memory','Store'],['lg-deploy','Cron jobs'],['lg-deploy','Agent Server']]],
+[`Study plan agent`,`"Plan two weeks of Kafka" writes a checklist, then works through it one session at a time and replans when you fall behind.`,[['lc-middleware','TodoListMiddleware'],['lg-multi','Plan and execute'],['lg-multi','Deep agents']]],
+[`Tutor and examiner`,`Two agents with different prompts hand the conversation back and forth: one explains, one tests.`,[['lg-multi','Swarm'],['lg-multi','Handoffs']]],
+[`A real web app`,`Serve it on Agent Server with auth so each person has their own threads, use Agent Chat UI as the front end, and collect thumbs up or down.`,[['lg-deploy','Custom auth'],['lg-deploy','Agent Chat UI'],['ls-trace','User feedback']]]
+]}
+]};
+
+const ORDER=[...PAGES,IDEAS];
+const byId=Object.fromEntries(ORDER.map(p=>[p.id,p]));
+const ALL=PAGES.flatMap(p=>{let k=0;return p.f.filter(x=>!x.g).map(x=>({...x,p,k:k++}))});
+const cnt=p=>p.f?p.f.filter(x=>!x.g).length:p.groups.reduce((a,g)=>a+g.items.length,0);
+const fresh=p=>p.f?p.f.filter(x=>!x.g&&!x.u).length:cnt(p);
+const MODES={new:{box:'Only stations new to me',show:'new to you',hid:"you've already used",none:'You have used every station on this page.'},used:{box:'Only stations used in my projects',show:'used in your projects',hid:'new to you',none:'None of the stations on this page is used in p1 to p6 yet.'}};
+let mode='all';
+try{mode=localStorage.getItem('fm-filter')||(localStorage.getItem('fm-new-only')==='1'?'new':'all')}catch(e){}
+if(!MODES[mode])mode='all';
+const shows=x=>mode==='all'||(mode==='new'?!x.u:!!x.u);
+const shown=p=>p.f?p.f.filter(x=>!x.g&&shows(x)).length:cnt(p);
+let query='',pending=null;
+
+const chip=f=>f.u?`<span class="chip u">Used in ${esc(f.u.split(' ').join(', '))}</span>`:`<span class="chip n">New to you</span>`;
+const codeB=c=>c?`<div class="code"><button class="cp" type="button">Copy</button><pre><code>${esc(c)}</code></pre></div>`:'';
+const station=(f,p,k)=>`<article class="st" id="s-${p.id}-${k}"><span class="dot"></span><div class="in"><div><h3>${fmt(f.n)} ${chip(f)}</h3><p class="api"><code>${esc(f.api)}</code></p><p>${fmt(f.w)}</p>${codeB(f.c)}</div><div class="use"><h4>In real life</h4><p>${fmt(f.r)}</p><div class="sb"><h4>For Study Buddy</h4><p>${fmt(f.b)}</p></div></div></div></article>`;
+const grp=(t,sub)=>`<div class="grp"><span class="sq"></span><div><h2>${fmt(t)}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div></div>`;
+
+function pager(p){
+  const i=ORDER.indexOf(p),pv=i>0?ORDER[i-1]:null,nx=ORDER[i+1];
+  const a=(q,cls,lbl)=>`<a class="${cls}" href="#${q?q.id:'start'}" style="--c:${q?LINES[q.l].c:'var(--ix)'}"><small>${lbl}</small><strong><i></i>${esc(q?q.t:'Network map')}</strong></a>`;
+  return `<nav class="pager" aria-label="Previous and next">${a(pv,'pv','Previous stop')}${nx?a(nx,'nx','Next stop'):''}</nav>`;
+}
+function page(p){
+  const L=LINES[p.l];let k=0,pend='',out='',pills='';
+  for(const x of p.f){
+    if(x.g){pend=grp(x.g);continue}
+    const i=k++;
+    if(!shows(x))continue;
+    out+=pend+station(x,p,i);pend='';
+    pills+=`<button type="button" data-p="${p.id}" data-k="${i}">${esc(strip(x.n))}</button>`;
+  }
+  const n=cnt(p),nw=fresh(p),hidden=n-shown(p),M=MODES[mode]||MODES.new;
+  const note=hidden?`<p class="meta">Showing only stations ${M.show}: ${hidden} ${M.hid} ${hidden===1?'is':'are'} hidden. <button type="button" class="unhide">Show all</button></p>`:'';
+  return `<div style="--c:${L.c};--on:${L.on}"><header class="hd"><div class="tt"><span class="badge">${esc(L.n)}</span><h1>${esc(p.t)}</h1></div><p class="lead">${fmt(p.lead)}</p><p class="meta">${n} stations, ${nw} new to you</p>${note}<div class="jump">${pills}</div></header><div class="body"><div class="wrap"><div class="stops">${out||`<p class="empty">${M.none} <button type="button" class="unhide">Show all</button></p>`}</div>${pager(p)}</div></div></div>`;
+}
+function ideas(p){
+  let n=0;
+  const body=p.groups.map(g=>grp(g.t,g.e)+g.items.map(([t,d,uses])=>{const id=n++;return `<article class="st" id="i-${id}"><span class="dot"></span><div class="in"><div><h3>${esc(t)} <span class="size">${g.s}</span></h3><p>${fmt(d)}</p></div><div class="use"><h4>Built from</h4><div class="uses">${uses.map(([pid,name])=>{const q=byId[pid];return `<button type="button" class="ref" data-p="${pid}" data-n="${esc(name)}" style="--c:${LINES[q.l].c}"><i></i>${esc(name)}<small>${esc(q.t)}</small></button>`}).join('')}</div></div></div></article>`}).join('')).join('');
+  return `<div style="--c:var(--ix);--on:var(--bg)"><header class="hd"><div class="tt"><span class="badge">Interchange</span><h1>${esc(p.t)}</h1></div><p class="lead">${fmt(p.lead)}</p><p class="meta">${cnt(p)} ideas</p></header><div class="body"><div class="wrap"><div class="stops">${body}</div>${pager(p)}</div></div></div>`;
+}
+function start(){
+  const tot=ALL.length,nw=ALL.filter(x=>!x.u).length;
+  const legend=['lc','lg','vec','ls'].map(k=>{const ps=PAGES.filter(p=>p.l===k);const n=ps.reduce((a,p)=>a+cnt(p),0),f=ps.reduce((a,p)=>a+fresh(p),0);return `<a href="#${ps[0].id}" style="--c:${LINES[k].c}"><strong>${esc(LINES[k].n)}</strong><span>${ps.length} pages, ${n} stations, ${f} new to you</span></a>`}).join('')+`<a href="#ideas" style="--c:var(--ix)"><strong>Study Buddy interchange</strong><span>${cnt(IDEAS)} ideas that combine the lines</span></a>`;
+  const sp=byId['lc-tools'],sk=sp.f.filter(x=>!x.g).findIndex(x=>x.n==='content_and_artifact');
+  const sample=`<div class="stops" style="--c:var(--lc)">${station(sp.f.filter(x=>!x.g)[sk],{id:'sample'},0)}</div>`;
+  const wins=IDEAS.groups[0].items.map((it,i)=>`<button type="button" class="win" data-i="${i}" style="--c:var(--ix)"><i></i>${esc(it[0])}</button>`).join('');
+  return `<div class="front" style="--c:var(--ix)"><header class="hd"><h1>Every LangChain, LangGraph and vector DB feature, with a real use</h1><p class="lead">${tot} stations on four lines, and ${nw} of them you haven't used yet in p1 to p6. Each one says what it does, where it shows up in real products, and what it could add to Study Buddy. Pick a stop on the map or in the index.</p><div class="fig" id="mapfig"><svg id="map" role="img" aria-label="Network map: four lines of feature pages meeting at a Study Buddy interchange"></svg></div><div class="legend">${legend}</div></header><div class="body"><div class="wrap"><section class="sec"><h2>How to read a station</h2><p>The left column says what the feature is and how you call it; the right column gives a real-world use and an idea for Study Buddy. The chip shows whether p1 to p6 already use it.</p>${sample}</section><section class="sec"><h2>Six quick wins for Study Buddy</h2><p>Each takes an evening and uses only what is installed. The interchange page has twelve more.</p><div class="wins">${wins}</div></section><p class="note">"Used in" marks come from a scan of this repo on 10 December 2026, against langchain 1.5.2, langchain-core 1.8.5, langgraph 1.2.24, langsmith 0.16.2 and fastembed 0.9.1. Every API on these pages was checked against those installed versions, except packages marked as not installed.</p></div></div></div>`;
+}
+function search(q){
+  const t=q.toLowerCase();
+  const all=ALL.filter(x=>strip([x.n,x.api,x.w,x.r,x.b].join(' ')).toLowerCase().includes(t));
+  const hits=all.filter(shows),hid=all.length-hits.length;
+  const list=hits.length?`<div class="hits">${hits.map(x=>`<button type="button" class="hit" data-p="${x.p.id}" data-k="${x.k}" style="--c:${LINES[x.p.l].c}"><i></i><span><strong>${fmt(x.n)}</strong><small>${esc(LINES[x.p.l].n)}, ${esc(x.p.t)}</small><em>${fmt(x.w)}</em></span></button>`).join('')}</div>`:hid?'':`<p class="empty">Nothing matches. Try an API name such as «interrupt» or a word such as «memory».</p>`;
+  const note=hid?`<p class="meta">${hid} more station${hid===1?' matches but is':'s match but are'} hidden because "${hid?MODES[mode].box:''}" is on. <button type="button" class="unhide">Show all</button></p>`:'';
+  return `<div style="--c:var(--panel);--on:var(--ink)"><header class="hd"><h1>${hits.length} station${hits.length===1?'':'s'} match "${esc(q)}"</h1><p class="lead">Pick one to open it on its page.</p>${note}</header><div class="body"><div class="wrap">${list}</div></div></div>`;
+}
+
+const lab=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
+const stn=(p,x,y,c,tx,ty,a)=>`<a href="#${p.id}" class="stn" aria-label="${esc(p.t)}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle class="sd" cx="${x}" cy="${y}" r="8" stroke="${c}"/>${lab(tx,ty,p.m,a)}</a>`;
+function drawMap(){
+  const fig=document.getElementById('mapfig'),s=document.getElementById('map');
+  if(!fig||!s)return;
+  const W=fig.clientWidth;if(!W)return;
+  const ls=['lc','lg','vec','ls'].map(k=>({L:LINES[k],st:PAGES.filter(p=>p.l===k)}));
+  const n=ls.length,mx=Math.max(...ls.map(l=>l.st.length));
+  const LW=W>=860?118:0,rowH=88,top=44,xI=W-128,gap=14;
+  const yI=top+rowH*(n-1)/2;
+  const ends=ls.map((l,i)=>yI+(i-(n-1)/2)*gap);
+  const maxDy=Math.max(...ls.map((l,i)=>Math.abs(top+i*rowH-ends[i])));
+  const x0=LW+50,xLast=xI-26-maxDy-30,sp=(xLast-x0)/(mx-1);
+  let h='',H;
+  if(sp>=50){
+    H=top+rowH*(n-1)+46;
+    const alt=sp<104;
+    ls.forEach((l,i)=>{
+      const y=top+i*rowH,ye=ends[i],dy=Math.abs(y-ye),xb=xI-26-dy;
+      h+=`<path d="M${x0-30} ${y}H${xb}L${xb+dy} ${ye}H${xI}" fill="none" stroke="${l.L.c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if(LW)h+=`<text class="lnm" x="0" y="${y+5}" text-anchor="start">${esc(l.L.n)}</text>`;
+      l.st.forEach((p,j)=>{const x=x0+j*sp,up=alt&&j%2===1;h+=stn(p,x,y,l.L.c,x,up?y-18:y+29,'middle')});
+    });
+    const t=ends[0]-15,b=ends[n-1]+15;
+    h+=`<a href="#ideas" class="stn ix" aria-label="Ideas for Study Buddy"><rect class="sd" x="${xI-12}" y="${t}" width="24" height="${b-t}" rx="12" stroke="var(--ix)"/>${lab(xI+22,yI-3,'Study Buddy','start')}${lab(xI+22,yI+17,'ideas','start')}</a>`;
+  }else{
+    const cols=[[ls[0],ls[3]],[ls[1],ls[2]]],cw=W/2;let yMax=0;
+    cols.forEach((col,ci)=>{
+      let y=18;const x=ci*cw+14;
+      col.forEach(l=>{
+        h+=`<text class="lnm" x="${x-14}" y="${y+4}" text-anchor="start">${esc(l.L.n)}</text>`;
+        const y0=y+32,y1=y0+(l.st.length-1)*36;
+        h+=`<path d="M${x} ${y0-14}V${y1+14}" fill="none" stroke="${l.L.c}" stroke-width="5" stroke-linecap="round"/>`;
+        l.st.forEach((p,j)=>{const cy=y0+j*36;h+=stn(p,x,cy,l.L.c,x+22,cy+5,'start')});
+        y=y1+44;
+      });
+      yMax=Math.max(yMax,y);
+    });
+    h+=`<a href="#ideas" class="stn ix" aria-label="Ideas for Study Buddy"><circle class="sd" cx="14" cy="${yMax}" r="10" stroke="var(--ix)"/>${lab(36,yMax+5,'Study Buddy ideas','start')}</a>`;
+    H=yMax+24;
+  }
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('height',H);s.innerHTML=h;
+}
+const mapObserver=new ResizeObserver(()=>drawMap());
+
+const side=$('#side'),scrim=$('#scrim'),menu=$('#menu');
+function openDrawer(){side.classList.add('open');scrim.classList.add('on');menu.setAttribute('aria-expanded','true')}
+function closeDrawer(){side.classList.remove('open');scrim.classList.remove('on');menu.setAttribute('aria-expanded','false')}
+function nav(cur){
+  $('#nav').innerHTML=`<a class="home" href="#start"${cur==='start'?' aria-current="page"':''}><i></i>Network map</a>`+['lc','lg','vec','ls','ix'].map(k=>{const L=LINES[k],ps=ORDER.filter(p=>p.l===k);return `<div class="ln" style="--c:${L.c}"><a class="lh" href="#${ps[0].id}"><s></s>${esc(L.n)}</a><ol>${ps.map(p=>`<li><a href="#${p.id}"${p.id===cur?' aria-current="page"':''}><i></i><span>${esc(p.t)}</span><b>${shown(p)}</b></a></li>`).join('')}</ol></div>`}).join('');
+}
+function route(navigated){
+  let id=location.hash.slice(1);
+  if(!byId[id])id='start';
+  const p=byId[id];
+  $('#view').innerHTML=query.length>=2?search(query):id==='start'?start():p.f?page(p):ideas(p);
+  nav(id);
+  $('#crumb').textContent=query.length>=2?'Search':id==='start'?'Network map':p.t;
+  const f=$('#found');
+  if(query.length>=2){const c=$('#view').querySelectorAll('.hit').length;f.textContent=`Show ${c} match${c===1?'':'es'}`;f.classList.add('on')}else f.classList.remove('on');
+  mapObserver.disconnect();
+  const fig=document.getElementById('mapfig');if(fig)mapObserver.observe(fig);
+  if(navigated)closeDrawer();
+  const el=pending&&document.getElementById(pending);pending=null;
+  if(el){el.scrollIntoView({block:'start'});flash(el)}else window.scrollTo(0,0);
+}
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function flash(el){el.classList.remove('lit');void el.offsetWidth;el.classList.add('lit')}
+function go(id,target){query='';$('#q').value='';pending=target;if(location.hash==='#'+id)route(true);else location.hash=id}
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const cp=t.closest('.cp');
+  if(cp){const txt=cp.nextElementSibling.textContent;try{navigator.clipboard.writeText(txt).then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1500)},()=>{cp.textContent='Select to copy'})}catch(err){cp.textContent='Select to copy'}return}
+  const jb=t.closest('.jump button');
+  if(jb){const el=document.getElementById(`s-${jb.dataset.p}-${jb.dataset.k}`);if(el){el.scrollIntoView({behavior:smooth(),block:'start'});flash(el)}return}
+  const hit=t.closest('.hit');
+  if(hit){go(hit.dataset.p,`s-${hit.dataset.p}-${hit.dataset.k}`);return}
+  const ref=t.closest('.ref');
+  if(ref){const p=byId[ref.dataset.p];const k=p.f.filter(x=>!x.g).findIndex(x=>x.n===ref.dataset.n);go(p.id,k>=0?`s-${p.id}-${k}`:null);return}
+  if(t.closest('.unhide')){setMode('all');return}
+  const win=t.closest('.win');
+  if(win){go('ideas',`i-${win.dataset.i}`);return}
+  if(t.closest('#found')){closeDrawer();window.scrollTo(0,0);return}
+  if(t.closest('#nav a')&&t.closest('#nav a').getAttribute('href')===location.hash){query='';$('#q').value='';route(true)}
+});
+$('#q').addEventListener('input',e=>{query=e.target.value.trim();route(false)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();closeDrawer();e.target.blur()}});
+function setMode(m){mode=m;$('#newonly').checked=m==='new';$('#usedonly').checked=m==='used';try{localStorage.setItem('fm-filter',m)}catch(err){}route(false)}
+$('#newonly').checked=mode==='new';
+$('#usedonly').checked=mode==='used';
+$('#newonly').addEventListener('change',e=>setMode(e.target.checked?'new':'all'));
+$('#usedonly').addEventListener('change',e=>setMode(e.target.checked?'used':'all'));
+menu.addEventListener('click',openDrawer);
+scrim.addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeDrawer();
+  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openDrawer();$('#q').focus()}
+});
+window.addEventListener('hashchange',()=>{if(query){query='';$('#q').value=''}route(true)});
+$('#q').placeholder=`Search ${ALL.length} stations`;
+route(false);
+}
+</script>
+</body>
+</html>
